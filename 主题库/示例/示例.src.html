@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>2.2 基本不等式 · 主题示例</title>
+<meta name="deck:badge" content="必修第一册 · 2.2">
+<meta name="deck:theme" content="bright">
+<!-- 页型示例（主题库/页型规范.md）：封面 + 九种页型各一页，例 2 另有一页“解答”续页；内容自编，数学已逐条验算 -->
+</head>
+<body>
+
+<section class="slide cover" data-title="封面">
+  <div class="card">
+    <p class="cover-eyebrow">必修第一册 · 第二章 一元二次函数、方程和不等式</p>
+    <h1 class="cover-title">2.2 基本不等式</h1>
+    <p class="cover-sub">主题示例 · 九种页型各一页</p>
+    <button class="cover-start" type="button">▶ 开始上课</button>
+    <img class="banner" data-sticker="banner" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="intro" data-title="围出最大的菜地">
+  <header class="slide-head"><h2 class="slide-title">围出最大的菜地</h2></header>
+  <div class="card">
+    <p class="lead">用 16 米长的篱笆围一个矩形菜地，长和宽各是多少米时，菜地的面积最大？</p>
+    <table class="table">
+      <thead><tr><th>长 / 米</th><th>7</th><th>6</th><th>5</th><th>4</th></tr></thead>
+      <tbody><tr><td>宽 / 米</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><td>面积 / 平方米</td><td>7</td><td>12</td><td>15</td><td>16</td></tr></tbody>
+    </table>
+    <div class="reveal" data-kind="idea"><p>长 + 宽 = 8 不变；长和宽越接近，面积越大。</p></div>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="definition" data-title="算术平均数与几何平均数">
+  <header class="slide-head"><h2 class="slide-title">算术平均数与几何平均数</h2></header>
+  <div class="card">
+    <div class="statement">
+      <p>对于正数 $a$，$b$，通常称 $\dfrac{a+b}{2}$ 为 $a$，$b$ 的<b>算术平均数</b>，称 $\sqrt{ab}$ 为 $a$，$b$ 的<b>几何平均数</b>。</p>
+    </div>
+    <ul class="keypoints">
+      <li>前提：$a$，$b$ 都是<mark>正数</mark></li>
+      <li>算术平均数：两数的和除以 $2$</li>
+      <li>几何平均数：两数的积开平方</li>
+    </ul>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="theorem" data-title="基本不等式">
+  <header class="slide-head"><h2 class="slide-title">基本不等式</h2></header>
+  <div class="card">
+    <div class="statement">
+      <p><span class="term">条件</span>$a>0$，$b>0$</p>
+      <div class="formula">$$\sqrt{ab}\le\frac{a+b}{2}$$</div>
+      <p><span class="term">取等</span>当且仅当 $a=b$ 时，等号成立</p>
+    </div>
+    <p class="callout callout-purple"><span class="callout-label">读法</span>两个正数的几何平均数不大于它们的算术平均数。</p>
+    <div class="reveal" data-kind="proof">
+      <p>因为 $\left(\sqrt a-\sqrt b\right)^2\ge 0$，展开得 $a+b-2\sqrt{ab}\ge 0$，所以 $\sqrt{ab}\le\dfrac{a+b}{2}$。</p>
+      <p>等号成立当且仅当 $\sqrt a=\sqrt b$，即 $a=b$。</p>
+    </div>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="method" data-title="求最值的三步检查">
+  <header class="slide-head"><h2 class="slide-title">用基本不等式求最值：三步检查</h2></header>
+  <div class="card">
+    <div class="rows">
+      <span class="row-tag">一正</span><p>各项都是正数</p>
+      <span class="row-tag">二定</span><p>和或积是定值</p>
+      <span class="row-tag">三相等</span><p>等号能取到</p>
+    </div>
+    <p class="callout callout-amber"><span class="callout-label">记住</span>积为定值，和有最小值；和为定值，积有最大值。</p>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="example" data-title="拼凑定值">
+  <header class="slide-head"><h2 class="slide-title">拼凑出定值</h2><span class="tag">单选题</span></header>
+  <div class="card">
+    <p class="problem">已知 $x>1$，则 $x+\dfrac{1}{x-1}$ 的最小值为（　　）</p>
+    <ul class="options">
+      <li class="opt"><b>A.</b>$2$</li>
+      <li class="opt" data-correct><b>B.</b>$3$</li>
+      <li class="opt"><b>C.</b>$4$</li>
+      <li class="opt"><b>D.</b>$5$</li>
+    </ul>
+    <div class="reveal" data-kind="idea"><p>$x-1>0$，把 $x$ 写成 $(x-1)+1$，凑出乘积是定值的两项。</p></div>
+    <div class="reveal" data-kind="answer">
+      <p>因为 $x>1$，所以 $x-1>0$，</p>
+      <p>$x+\dfrac{1}{x-1}=(x-1)+\dfrac{1}{x-1}+1\ge 2\sqrt{(x-1)\cdot\dfrac{1}{x-1}}+1=3$，</p>
+      <p>当且仅当 $x-1=\dfrac{1}{x-1}$，即 $x=2$ 时等号成立，所以最小值为 $3$。</p>
+      <p class="final">答案：B</p>
+    </div>
+    <div class="reveal" data-kind="pitfall"><p>直接写 $x+\dfrac{1}{x-1}\ge 2\sqrt{\dfrac{x}{x-1}}$ 不行：右边不是定值，得不出最小值。</p></div>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="example" data-title="和为定值求积的最大值">
+  <header class="slide-head"><h2 class="slide-title">和为定值，求积的最大值</h2><span class="tag">解答题</span></header>
+  <div class="card">
+    <p class="problem">已知 $a>0$，$b>0$，且 $a+b=2$，求 $ab$ 的最大值，并求此时 $a$，$b$ 的值。</p>
+    <div class="reveal" data-kind="idea"><p>和 $a+b$ 是定值，用基本不等式把 $ab$ 放大到只含 $a+b$ 的式子。</p></div>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="example" data-part="解答" data-title="和为定值求积的最大值 解答">
+  <header class="slide-head"><h2 class="slide-title">和为定值，求积的最大值</h2></header>
+  <div class="card">
+    <div class="rows">
+      <span class="row-tag">用定理</span><p>$ab\le\left(\dfrac{a+b}{2}\right)^2=1$</p>
+      <span class="row-tag">看取等</span><p>当且仅当 $a=b$ 时取等号，又 $a+b=2$，所以 $a=b=1$</p>
+      <span class="row-tag">写结论</span><p>$ab$ 的最大值为 $1$，此时 $a=b=1$</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-page="exercise" data-title="练一练">
+  <header class="slide-head"><h2 class="slide-title">算一算最值</h2><span class="tag">填空题</span></header>
+  <div class="card">
+    <ol class="drills">
+      <li><p>已知 $x>0$，则 $x+\dfrac{9}{x}$ 的最小值为 <span class="blank">$6$</span>．</p></li>
+      <li><p>已知 $a>0$，$b>0$，$ab=4$，则 $a+b$ 的最小值为 <span class="blank">$4$</span>．</p></li>
+      <li><p>已知 $x>0$，$y>0$，$x+y=6$，则 $xy$ 的最大值为 <span class="blank">$9$</span>．</p></li>
+    </ol>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="pitfall" data-title="判断对错">
+  <header class="slide-head"><h2 class="slide-title">判断对错</h2></header>
+  <div class="card">
+    <ul class="judge">
+      <li data-verdict="wrong"><p>$x+\dfrac1x\ge 2$ 对任意 $x\ne 0$ 都成立。</p><p class="why">$x<0$ 时不成立，比如 $x=-1$ 时，$x+\dfrac1x=-2$。</p></li>
+      <li data-verdict="right"><p>若 $a>0$，$b>0$，$ab=1$，则 $a+b\ge 2$。</p><p class="why">$a+b\ge 2\sqrt{ab}=2$，$a=b=1$ 时取等号。</p></li>
+      <li data-verdict="wrong"><p>$\sqrt{x^2+2}+\dfrac{1}{\sqrt{x^2+2}}$ 的最小值是 $2$。</p><p class="why">取等要 $\sqrt{x^2+2}=1$，而 $\sqrt{x^2+2}\ge\sqrt2$，等号取不到。</p></li>
+    </ul>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+<section class="slide" data-page="summary" data-title="本课小结">
+  <header class="slide-head"><h2 class="slide-title">这节课学了什么</h2></header>
+  <div class="grid-3">
+    <div class="card accent-blue"><h3 class="card-title">一个不等式</h3><p>$a>0$，$b>0$ 时</p><p>$\sqrt{ab}\le\dfrac{a+b}{2}$</p></div>
+    <div class="card accent-green"><h3 class="card-title">三步检查</h3><p>一正、二定、三相等，缺一不可</p></div>
+    <div class="card accent-purple"><h3 class="card-title">两类最值</h3><p>积为定值，求和的最小值；和为定值，求积的最大值</p></div>
+  </div>
+  <p class="punchline">一正二定三相等，定值不够就去凑。</p>
+  <img class="banner" data-sticker="banner" alt="">
+</section>
+
+<section class="slide" data-page="homework" data-title="课后作业">
+  <header class="slide-head"><h2 class="slide-title">课后作业</h2></header>
+  <div class="card">
+    <ul class="tasks">
+      <li><span class="badge badge-green">必做</span><span>把“练一练”三道题写出完整过程，每题写清一正、二定、三相等。</span></li>
+      <li><span class="badge badge-green">必做</span><span>证明：若 $a>0$，$b>0$，则 $\dfrac{b}{a}+\dfrac{a}{b}\ge 2$。</span></li>
+      <li><span class="badge badge-amber">选做</span><span>用 12 米长的篱笆靠墙围一个矩形菜地（靠墙的一边不用篱笆），长、宽各是多少米时面积最大？</span></li>
+    </ul>
+    <img class="sticker" data-sticker="auto" alt="">
+  </div>
+</section>
+
+</body>
+</html>

@@ -18,10 +18,29 @@ jobs:
           bash server/test.sh
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra > /tmp/tex-install.log
+          sudo apt-get install -y --no-install-recommends caddy texlive-xetex texlive-lang-chinese texlive-latex-extra > /tmp/tex-install.log
           source .venv/bin/activate
           python qb doctor
           python -c 'from qbank.latex_theme import render_document; print(render_document("计算 $1+1$。"))' > /tmp/example.tex
           cd /tmp
           xelatex -interaction=nonstopmode -halt-on-error -no-shell-escape example.tex > typeset.log || { tail -50 typeset.log; exit 1; }
           test -s example.pdf
+      - name: Test systemd service and local TLS proxy
+        run: |
+          sudo useradd --system --create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
+          git archive HEAD | sudo -u studio tar -x -C /opt/studio
+          sudo chmod 755 /opt/studio
+          cd /opt/studio
+          sudo -u studio python3 -m venv .venv
+          sudo -u studio .venv/bin/pip install -q -r requirements.txt
+          sudo -u studio mkdir -p 上传 教学资料 私有资料/学情/{考卷,学情档案,收件箱}
+          sudo chmod 700 私有资料 上传
+          sudo install -m 600 /dev/null /etc/studio.env
+          printf 'WORKSPACE_USER=teacher\nWORKSPACE_PASSWORD=%s\nWORKSPACE_ALLOWED_HOSTS=localhost:8443\n' "$(openssl rand -hex 24)" | sudo tee /etc/studio.env >/dev/null
+          sudo install -m 644 server/studio.service /etc/systemd/system/studio.service
+          sudo systemctl daemon-reload
+          sudo systemctl start studio
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/api/health
+          printf 'localhost:8443 {\n tls internal\n reverse_proxy 127.0.0.1:8080\n}\n' | sudo tee /etc/caddy/Caddyfile
+          sudo systemctl restart caddy
+          curl -kfsS --retry 5 --retry-connrefused https://localhost:8443/login | grep -q '教学工作台'

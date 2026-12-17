@@ -12,7 +12,7 @@ for i in {1..60}; do
   sleep 1
 done
 cat startup.log
-python -c 'import json; d=json.loads(open("startup.log").readline()); assert d["ok"] and d["bank"]["ok"] and d["search"]["ok"],d'
+python -c 'import json; d=json.loads(open("startup.log").readline()); assert d["ok"] and d["bank"]["ok"] and d["search"]["ok"] and d["themes"]["ok"] and d["exams"]["ok"],d'
 curl -fsS "$base/login" | grep -q '教学工作台'
 test "$(curl -s -o /dev/null -w '%{http_code}' "$base/api/label/queue?scope=1")" = 401
 headers=(-H 'Host: school.example' -H 'X-Forwarded-Proto: https')
