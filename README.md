@@ -105,6 +105,13 @@ sudo systemctl is-active studio-mcp studio
 
 令牌只用于 /api/mcp，直接访问工作台资料和上传接口仍需网页登录。客户端需支持自定义 Bearer 请求头。连接后列出工具，调用 `topics` 并传入 `{"chapter":1}`，空题库也应返回分类词表。默认另有 `find`、`bank_search`、`bank_show`、`bank_validate`。资料和题目内容会返回给已授权客户端，请只接入可信客户端。
 
+也可直接运行官方 SDK 连接检查，输入令牌后会列出工具并查询第一章词表。以下地址需要替换成已配置有效 HTTPS 证书的真实域名。
+
+```bash
+cd /opt/studio
+.venv/bin/python server/check_mcp.py https://math.example.org/api/mcp
+```
+
 ### 授权上传
 
 默认禁止通过 MCP 上传资料和写入题库。要允许上传，执行 `sudoedit /etc/studio-mcp.env`，把 `QB_MCP_ENABLE_UPLOAD=0` 改成 `QB_MCP_ENABLE_UPLOAD=1`，再运行 `sudo systemctl restart studio-mcp` 并让客户端重新连接。新增的 `material_upload` 支持上传和显式替换文件，单文件最大 11 MiB。题库写入由独立的 `QB_MCP_ENABLE_WRITE` 控制，建议保持 0。网页上传不受此开关影响。

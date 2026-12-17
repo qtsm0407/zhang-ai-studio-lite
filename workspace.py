@@ -1628,8 +1628,8 @@ MCP_UPSTREAM_ENV, MCP_TOKEN_ENV = "WORKSPACE_MCP_UPSTREAM", "WORKSPACE_MCP_TOKEN
 MCP_PATHS = {"/api/mcp", "/api/mcp/"}
 MCP_BODY_MAX = 16 << 20  # 与服务器反代 /demo/ 的 client_max_body_size 一致；material_upload 解码后 ≤ 11 MB
 MCP_TIMEOUT = 600
-MCP_REQUEST_HEADERS = ("Content-Type", "Accept", "Mcp-Session-Id", "Mcp-Protocol-Version", "Last-Event-ID", "Origin")
-MCP_RESPONSE_HEADERS = ("Content-Type", "Content-Length", "Mcp-Session-Id", "WWW-Authenticate", "Allow", "Retry-After")
+MCP_REQUEST_HEADERS = ("Content-Type", "Accept", "Mcp-Session-Id", "Mcp-Protocol-Version", "Mcp-Method", "Mcp-Name", "Last-Event-ID", "Origin")
+MCP_RESPONSE_HEADERS = ("Mcp-Protocol-Version", "Content-Type", "Content-Length", "Mcp-Session-Id", "WWW-Authenticate", "Allow", "Retry-After")
 LABEL_LOG = "日志/工作台标注.jsonl"
 EXAM_LOG = "日志/工作台题池.jsonl"
 
@@ -2995,13 +2995,10 @@ def make_handler(root=ROOT, *, credentials=None, allowed_hosts=(), base_path="/"
                     return self._attachment(payload, target.name, kind)
                 if method != "POST":
                     raise ApiError(405, "不支持的请求")
-                if path == "/api/material/upload":
-                    # 令牌不会被浏览器自动带上，凭令牌的脚本上传不必核同源；网页上传照常只收工作台页面发出的请求。
-                    if not self._same_origin():
-                        raise ApiError(403, "只接受工作台页面发出的请求")
-                    return self._upload(query)
                 if not self._same_origin():
                     raise ApiError(403, "只接受工作台页面发出的请求")
+                if path == "/api/material/upload":
+                    return self._upload(query)
                 if path == "/api/login":
                     return self._login()
                 if path == "/api/logout":
@@ -3160,7 +3157,11 @@ def make_handler(root=ROOT, *, credentials=None, allowed_hosts=(), base_path="/"
                 return self._json(413, {"ok": False, "errors": [f"请求体须在 {MCP_BODY_MAX >> 20} MB 以内"]})
             body = self.rfile.read(length) if length else None
             target = urlsplit(mcp[0])
-            headers = {name: self.headers[name] for name in MCP_REQUEST_HEADERS if self.headers.get(name)}
+            forwarded = set(MCP_REQUEST_HEADERS)
+            forwarded.update(k for k in self.headers if k.lower().startswith("mcp-param-"))
+            if any(len(self.headers.get_all(name, [])) > 1 for name in (*forwarded, "Authorization")):
+                return self._json(400, {"ok": False, "errors": ["MCP 请求头重复"]})
+            headers = {name: self.headers[name] for name in forwarded if self.headers.get(name)}
             # MCP 服务只接受本机 Host（DNS 重绑定防护），转发时改写 Host；令牌照样交给它再核一次。
             headers.update({"Authorization": "Bearer " + presented, "Host": target.netloc})
             connection = HTTPConnection(target.hostname, target.port, timeout=MCP_TIMEOUT)
