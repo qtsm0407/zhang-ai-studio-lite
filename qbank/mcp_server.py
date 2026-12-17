@@ -1,8 +1,7 @@
 """mcp_server.py — qb 题库的 MCP 服务（官方 MCP Python SDK v2 的 MCPServer，即原 FastMCP）。
 
-默认精简档 QB_MCP_PROFILE=core：基础 6 个，有考试私有根且写入开启时 7 个；加必要学生读取最多 10 个。
-QB_MCP_PROFILE=full 显式恢复兼容清单（19 / 32 / 43，加档案与名单最多 49 个）。
-课件制作走现有 skill；统计、诊断及旧入库维护走 qb-cli，不常驻 MCP。两档共用原有写入与隐私护栏。
+默认 core 开放 5 个基础查询。资料上传由 QB_MCP_ENABLE_UPLOAD 单独开启。
+QB_MCP_PROFILE=full 扩展工具列表，题库写入由 QB_MCP_ENABLE_WRITE 控制。
 
     python3 -m qbank.mcp_server                                   stdio（默认）
     QB_MCP_TOKEN=<令牌> python3 -m qbank.mcp_server --transport http [--host 127.0.0.1] [--port 8081] [--allowed-host 主机:端口]

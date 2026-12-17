@@ -27,6 +27,7 @@ jobs:
           sudo apt-get install -y caddy >/dev/null
           printf 'localhost:8443 {\n tls internal\n reverse_proxy 127.0.0.1:8080\n}\n' | sudo tee /etc/caddy/Caddyfile
           sudo systemctl restart caddy
+          cd "$GITHUB_WORKSPACE"
           python3 -m venv .test
           .test/bin/pip install -q requests python-docx python-pptx pymupdf playwright
       - name: Authenticate and call MCP through TLS
