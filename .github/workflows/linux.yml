@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: |
           python3 -m venv .venv
           source .venv/bin/activate
@@ -27,9 +27,11 @@ jobs:
           test -s example.pdf
       - name: Test systemd service and local TLS proxy
         run: |
-          sudo useradd --system --create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
-          git archive HEAD | sudo -u studio tar -x -C /opt/studio
-          sudo chmod 755 /opt/studio
+          sudo useradd --system --user-group --no-create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
+          sudo install -d -o studio -g studio -m 755 /opt/studio
+          git bundle create /tmp/studio.bundle HEAD
+          sudo -u studio git clone /tmp/studio.bundle /opt/studio
+          test "$(sudo -u studio git -C /opt/studio rev-parse HEAD)" = "$GITHUB_SHA"
           cd /opt/studio
           sudo -u studio python3 -m venv .venv
           sudo -u studio .venv/bin/pip install -q -r requirements.txt

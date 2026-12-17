@@ -29,9 +29,9 @@ python workspace.py serve
 ```bash
 sudo apt-get update
 sudo apt-get install -y git python3-venv openssl curl caddy
-sudo useradd --system --create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
+sudo useradd --system --user-group --no-create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
+sudo install -d -o studio -g studio -m 755 /opt/studio
 sudo -u studio git clone https://github.com/qtsm0407/zhang-ai-studio-lite.git /opt/studio
-sudo chmod 755 /opt/studio
 cd /opt/studio
 sudo -u studio python3 -m venv .venv
 sudo -u studio .venv/bin/python -m pip install -r requirements.txt
@@ -77,7 +77,7 @@ sudo systemctl reload caddy
 
 ## 远程 MCP
 
-以下命令接续上面的单机部署，在 /opt/studio 执行。已有安装先备份资料和配置，更新程序及 server 目录。MCP 和 Office 可分别启用。两项都沿用工作台的 HTTPS 域名，无需增加公网端口。
+以下命令接续上面的单机部署，在 /opt/studio 执行。已有 Git 安装先私密备份工作目录与 `/etc/studio*.env`，再执行 `sudo -u studio git -C /opt/studio pull --ff-only`。如果提示本地数据冲突，请保留数据，避免强制覆盖。MCP 和 Office 可分别启用。两项都沿用工作台的 HTTPS 域名，无需增加公网端口。
 
 ### 安装与验证
 
@@ -103,7 +103,7 @@ sudo systemctl is-active studio-mcp studio
 | 请求头 | `Authorization: Bearer <令牌>` |
 | 本机上游 | `http://127.0.0.1:8081/mcp`，仅供工作台使用 |
 
-令牌只用于 /api/mcp，直接访问工作台资料和上传接口仍需网页登录。客户端需支持自定义 Bearer 请求头。连接后列出工具，调用 `topics` 并传入 `{"chapter":1}`，空题库也应返回分类词表。默认另有 `find`、`bank_search`、`bank_show`、`bank_validate`。资料和题目内容会返回给已授权客户端，请只接入可信客户端。
+令牌只用于 /api/mcp，直接访问工作台资料和上传接口仍需网页登录。请使用能设置 Bearer 请求头的桌面或服务端客户端。浏览器跨域访问和仅支持 OAuth 的客户端不适用。连接后列出工具，调用 `topics` 并传入 `{"chapter":1}`，空题库也应返回分类词表。默认另有 `find`、`bank_search`、`bank_show`、`bank_validate`。资料和题目内容会返回给已授权客户端，请只接入可信客户端。
 
 也可直接运行官方 SDK 连接检查，输入令牌后会列出工具并查询第一章词表。以下地址需要替换成已配置有效 HTTPS 证书的真实域名。
 
@@ -134,7 +134,9 @@ sudo systemctl restart studio
 if systemctl is-active --quiet studio-mcp; then sudo systemctl restart studio-mcp; fi
 ```
 
-脚本创建名为 studio-office 的容器，只绑定 127.0.0.1:3001。转换器无需访问项目目录。容器已存在时脚本会重新启动它。只上传可信的资料，密码保护、损坏的文件及缺少的特殊字体可能导致转换失败或排版差异。
+脚本创建名为 studio-office 的容器，只绑定 127.0.0.1:3001。转换器无需访问项目目录。若已有同名容器，脚本会沿用它。要暂停预览，可运行 `sudo docker stop studio-office`，恢复时重新执行 `sudo bash server/office.sh` 并补转失败文件。只上传可信的资料，密码保护、损坏的文件及缺少的特殊字体可能导致转换失败或排版差异。
+
+检查服务时，`curl -fsS http://127.0.0.1:3001/health` 的返回结果应包含 `"status":"up"`。
 
 登录工作台，上传一份中文 DOCX 和一份 PPTX，点击标题检查预览。后台转换完成后，等待中的预览窗口会自动打开 PDF。幻灯片以静态页面显示。已启用 MCP 上传时，经 MCP 上传的 Office 文件也使用同一转换器。
 
@@ -155,5 +157,5 @@ sudo -u studio env WORKSPACE_CONVERTER_URL=http://127.0.0.1:3001 .venv/bin/pytho
 - 上传文件存放在 `上传/`。题库、分类标注、考试和教学资料直接写入工作目录。更改资料后可重启服务重建索引。
 - 更新前停止服务并私密备份整个工作目录和单独的环境文件。部分空索引受 Git 跟踪，写入题目后会发生变化。请勿把部署目录推回公共仓库，也不要用全新检出覆盖数据。
 - 适合个人使用。只导入可信的文件和 LaTeX 内容。学生资料应保存在受限的私有目录中。
-- 可选 MCP 服务需要独立安装 `requirements-mcp.txt` 中的依赖并配置令牌。Office 在线预览需要另配转换服务。默认部署未启用这两项，也不含私人课件、题源及原站同步脚本。
+- 可选 MCP 服务需要独立安装 `requirements-mcp.txt` 中的依赖并配置令牌。Office 在线预览需要本机转换服务。默认部署未启用这两项。
 - Linux 回归测试使用 `python -m unittest discover -s tests`。在独立测试副本中可运行 `bash server/test.sh` 验证登录和题库接口。

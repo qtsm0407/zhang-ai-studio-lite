@@ -68,7 +68,8 @@ if sys.argv[1] == "read":
     import ssl
     from check_mcp import check
     crt = subprocess.check_output(["sudo", "cat", "/var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt"], text=True)
-    asyncio.run(check(endpoint, token, mode="2026-07-28", context=ssl.create_default_context(cadata=crt)))
+    for mode in ("auto", "2026-07-28"):
+        asyncio.run(check(endpoint, token, mode=mode, context=ssl.create_default_context(cadata=crt)))
     sys.exit(0)
 
 assert names == expected | {"material_upload"}
