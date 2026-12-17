@@ -29,11 +29,12 @@ sudo apt-get update
 sudo apt-get install -y git python3-venv openssl curl caddy
 sudo useradd --system --create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
 sudo -u studio git clone https://github.com/qtsm0407/zhang-ai-studio-lite.git /opt/studio
+sudo chmod 755 /opt/studio
 cd /opt/studio
 sudo -u studio python3 -m venv .venv
 sudo -u studio .venv/bin/python -m pip install -r requirements.txt
 sudo -u studio mkdir -p 上传 教学资料 私有资料/学情/{考卷,学情档案,收件箱}
-sudo chmod 700 私有资料 上传
+sudo chmod 700 教学资料 私有资料 上传
 sudo -u studio .venv/bin/python workspace.py index
 ```
 
