@@ -1080,14 +1080,41 @@
     } else {
       const note = el("div", "ql-pending");
       note.append(fileIcon(item.format), el("h3", "", `这份 ${officeName(item.format)} 还没有转成 PDF`), el("p", "", "可以先下载原件；转换后即可在这里预览。"));
-      const command = `python3 workspace.py convert --path "${item.path}"`;
-      const box = el("div", "command");
-      box.append(el("code", "", command));
-      const copy = el("button", "copy-command", "复制"); copy.type = "button";
-      copy.addEventListener("click", () => copyText(command, copy, "已复制转换命令"));
-      box.append(copy); note.append(box);
       body.append(note);
+      if (served()) watchPreview(item, note);
     }
+  }
+  async function watchPreview(item, note) {
+    const label = note.querySelector("h3");
+    const active = () => note.isConnected && preview.list[preview.index] === item;
+    for (let i = 0; i < 60 && active(); i++) {
+      try {
+        const response = await fetch(api("material/preview?id=" + encodeURIComponent(item.id)), {cache:"no-store"});
+        if (!active()) return;
+        if (response.status === 401) { loginExpired(); return; }
+        if (!response.ok) throw new Error();
+        const {data} = await response.json();
+        if (!active()) return;
+        if (data.state === "ready" && data.href) {
+          item.preview = "pdf"; item.preview_href = data.href;
+          if (lib.route) renderLibrary(lib.route, false);
+          showPreview();
+          return;
+        }
+        if (data.state === "disabled") { label.textContent = "服务器未启用 Office 预览"; return; }
+        if (data.state === "failed") {
+          label.textContent = "这份文件转换失败";
+          note.querySelector("p").textContent = "请检查文件是否加密或损坏，再重新上传。也可以下载原件。";
+          return;
+        }
+        label.textContent = "正在等待 PDF 预览，完成后自动打开";
+      } catch {
+        label.textContent = "暂时无法查询预览状态，请稍后重新打开";
+        return;
+      }
+      await new Promise(resolve => setTimeout(resolve, i < 5 ? 1500 : 5000));
+    }
+    if (active()) label.textContent = "预览尚未完成，请稍后重新打开";
   }
   function step(delta) {
     const next = preview.index + delta;

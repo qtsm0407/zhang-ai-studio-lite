@@ -32,7 +32,7 @@ def rpc(method, params, notification=False):
         assert "error" not in obj, obj.get("error")
         return obj["result"]
 
-def call(name, **params):
+def call(name, /, **params):
     result = rpc("tools/call", {"name": name, "arguments": params})
     assert not result.get("isError"), str(result.get("content"))[:350]
     print(name, "OK")
@@ -49,6 +49,9 @@ else:
     raise AssertionError("MCP did not start")
 assert client.post(endpoint, json={}).status_code == 401
 assert client.post(endpoint, json={}, headers={"Authorization":"Bearer invalid"}).status_code == 401
+auth = {"Authorization": "Bearer " + token}
+assert client.get(base + "/工作台/catalog.json", headers=auth).status_code == 401
+assert client.post(base + "/api/material/upload", headers=auth).status_code == 401
 init = rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
                          "clientInfo": {"name": "studio-ci", "version": "1"}})
 print(init["protocolVersion"])
@@ -94,6 +97,8 @@ for attempt in range(90):
 else:
     raise AssertionError(str(items)[:600])
 for item in items:
+    status = web.get(base + "/api/material/preview", params={"id":item["id"]}).json()["data"]
+    assert status == {"state":"ready","href":item["preview_href"]}
     href = urljoin(url, item["preview_href"])
     assert requests.get(href, verify=False, allow_redirects=False).status_code in (302, 401, 403)
     pdf = web.get(href)

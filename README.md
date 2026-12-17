@@ -2,6 +2,8 @@
 
 [![Linux](https://github.com/qtsm0407/zhang-ai-studio-lite/actions/workflows/linux.yml/badge.svg)](https://github.com/qtsm0407/zhang-ai-studio-lite/actions/workflows/linux.yml)
 
+[![MCP and Office](https://github.com/qtsm0407/zhang-ai-studio-lite/actions/workflows/integrations.yml/badge.svg)](https://github.com/qtsm0407/zhang-ai-studio-lite/actions/workflows/integrations.yml)
+
 单用户自托管工作台，支持教学资料上传和检索、题库分类、考试分析和 LaTeX 排版。附带数学分类词表、通用模板和空索引。首次打开时题库和考试列表为空，可先上传自己的资料。
 
 ## 本地试用
@@ -72,6 +74,74 @@ sudo systemctl reload caddy
 ```
 
 打开自己的 HTTPS 域名，确认出现登录页。登录后上传一份 Markdown 讲义，刷新后检查资料是否还在。登录失败时核对域名与 `WORKSPACE_ALLOWED_HOSTS`，代理须保留 Host 并传递 X-Forwarded-Proto。启动失败时查看 `sudo journalctl -u studio -n 60`。
+
+## 远程 MCP
+
+以下命令接续上面的单机部署，在 /opt/studio 执行。已有安装先备份资料和配置，更新程序及 server 目录。MCP 和 Office 可分别启用。两项都沿用工作台的 HTTPS 域名，无需增加公网端口。
+
+### 安装与验证
+
+```bash
+cd /opt/studio
+sudo -u studio .venv/bin/python -m pip install -r requirements-mcp.txt
+sudo bash server/configure-mcp.sh
+sudo install -m 644 server/studio.service server/studio-mcp.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now studio-mcp
+sudo systemctl restart studio
+sudo systemctl is-active studio-mcp studio
+```
+
+脚本在 /etc/studio-mcp.env 生成随机令牌，权限为 600。重复执行会保留已有配置。工作台和 MCP 服务读取同一份令牌，账号密码仍保存在原来的 /etc/studio.env。若之前手工设置过 WORKSPACE_MCP_TOKEN 或 WORKSPACE_MCP_UPSTREAM，请先从旧配置中移除重复项。
+
+在可信终端执行 `sudo grep '^QB_MCP_TOKEN=' /etc/studio-mcp.env`，仅复制等号后的值到客户端的密钥存储。令牌不要放在 URL、仓库或对话记录中。
+
+| 客户端设置 | 值 |
+|---|---|
+| 传输 | Streamable HTTP |
+| 地址 | `https://math.example.org/api/mcp`，替换域名 |
+| 请求头 | `Authorization: Bearer <令牌>` |
+| 本机上游 | `http://127.0.0.1:8081/mcp`，仅供工作台使用 |
+
+令牌只用于 /api/mcp，直接访问工作台资料和上传接口仍需网页登录。客户端需支持自定义 Bearer 请求头。连接后列出工具，调用 `topics` 并传入 `{"chapter":1}`，空题库也应返回分类词表。默认另有 `find`、`bank_search`、`bank_show`、`bank_validate`。资料和题目内容会返回给已授权客户端，请只接入可信客户端。
+
+### 授权上传
+
+默认禁止通过 MCP 上传资料和写入题库。要允许上传，执行 `sudoedit /etc/studio-mcp.env`，把 `QB_MCP_ENABLE_UPLOAD=0` 改成 `QB_MCP_ENABLE_UPLOAD=1`，再运行 `sudo systemctl restart studio-mcp` 并让客户端重新连接。新增的 `material_upload` 支持上传和显式替换文件，单文件最大 11 MiB。题库写入由独立的 `QB_MCP_ENABLE_WRITE` 控制，建议保持 0。网页上传不受此开关影响。
+
+更换令牌时用 `openssl rand -hex 32` 生成新值，更新环境文件并执行 `sudo systemctl restart studio-mcp studio`，同时更新客户端。返回 401 时检查 Bearer 请求头，502 时查看 `sudo journalctl -u studio-mcp -n 50`。若要完全停用，先执行 `sudo systemctl disable --now studio-mcp`，再把 /etc/studio-mcp.env 改名为 /etc/studio-mcp.env.disabled 并重启 studio。
+
+## Office 在线预览
+
+工作台通过本机的 Gotenberg 将 Word 和 PowerPoint 转为 PDF，原件保留。支持 DOC、DOCX、PPT、PPTX，不提供在线编辑或 Excel 预览。服务器需能拉取 Docker 镜像。已安装 Docker Engine 时跳过安装 docker.io 的一行。
+
+```bash
+cd /opt/studio
+sudo apt-get install -y docker.io
+sudo systemctl enable --now docker
+sudo bash server/office.sh
+echo WORKSPACE_CONVERTER_URL=http://127.0.0.1:3001 | sudo tee /etc/studio-office.env
+sudo install -m 644 server/studio.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl restart studio
+if systemctl is-active --quiet studio-mcp; then sudo systemctl restart studio-mcp; fi
+```
+
+脚本创建名为 studio-office 的容器，只绑定 127.0.0.1:3001。转换器无需访问项目目录。容器已存在时脚本会重新启动它。只上传可信的资料，密码保护、损坏的文件及缺少的特殊字体可能导致转换失败或排版差异。
+
+登录工作台，上传一份中文 DOCX 和一份 PPTX，点击标题检查预览。后台转换完成后，等待中的预览窗口会自动打开 PDF。幻灯片以静态页面显示。已启用 MCP 上传时，经 MCP 上传的 Office 文件也使用同一转换器。
+
+### 已有文件与故障排查
+
+首次启用时，可在无人上传资料时补转已有文件。以下命令也会重试失败的转换并重建资料目录。
+
+```bash
+cd /opt/studio
+curl -fsS http://127.0.0.1:3001/health
+sudo -u studio env WORKSPACE_CONVERTER_URL=http://127.0.0.1:3001 .venv/bin/python workspace.py convert --retry-failed
+```
+
+若提示未启用，确认 /etc/studio-office.env 已保存并重启对应服务。若转换失败，检查 `sudo docker logs --tail 40 studio-office` 和 `sudo journalctl -u studio -n 50`。预览保存在 `预览/`，原件保存在 `上传/` 或已登记的资料目录。排障时不要公开含文件名和访问凭据的日志。
 
 ## 数据与维护
 

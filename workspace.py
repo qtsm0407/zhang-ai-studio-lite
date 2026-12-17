@@ -2741,22 +2741,7 @@ def make_handler(root=ROOT, *, credentials=None, allowed_hosts=(), base_path="/"
                 user = password = ""
             return self._password_status(user, password) == 200
 
-        def _bearer_status(self):
-            """公网令牌（与 MCP 的相同）：None 没带 Bearer；True 核对通过；False 令牌不对或尝试过多（已计失败）。"""
-            header = self.headers.get("Authorization", "")
-            if header[:7].lower() != "bearer ":
-                return None
-            presented = header[7:].strip()
-            with auth_lock:
-                if self._rate_limited():
-                    return False
-                if mcp and presented and hmac.compare_digest(presented.encode("utf-8", "replace"), mcp[1].encode("utf-8")):
-                    return True
-                self._rate_limited(failed=True)
-                return False
-
         def _guard(self):
-            self._via_token = False
             if not self._host_allowed():
                 self.send_error(403)
                 return False
@@ -2765,16 +2750,7 @@ def make_handler(root=ROOT, *, credentials=None, allowed_hosts=(), base_path="/"
                 return True
             if mcp and path in MCP_PATHS:  # 令牌在 _mcp_proxy 里核对
                 return True
-            # 令牌只开两样：上传资料（本机上传脚本），只读地取资料与目录（本机拉取脚本）；其余接口仍要网页登录。
-            if path == "/api/material/upload" or (self.command in {"GET", "HEAD"} and not path.startswith("/api/")):
-                status = self._bearer_status()
-                if status:
-                    self._via_token = True
-                    return True
-                if status is False:
-                    self._json(401, {"ok": False, "errors": ["令牌不对，或尝试过多（一分钟后再试）"]},
-                               [("WWW-Authenticate", 'Bearer realm="qb"')])
-                    return False
+            # MCP 令牌只能用于 /api/mcp。资料与上传接口需要网页登录。
             if not self._authorized():
                 if (self.command == "GET" and (not self.headers.get("Authorization") or self.headers.get("Sec-Fetch-Mode"))
                         and (path == "/" or path.endswith((".html", ".htm")))):
@@ -2953,6 +2929,22 @@ def make_handler(root=ROOT, *, credentials=None, allowed_hosts=(), base_path="/"
                     return self._json(200, {"ok": True, "version": VERSION})
                 if method == "GET" and path == "/api/session":
                     return self._json(200, {"ok": True, "data": {"required": bool(credentials), "authenticated": self._authorized()}})
+                if method == "GET" and path == "/api/material/preview":
+                    iid = (query.get("id") or [""])[0]
+                    catalog = json.loads(_resolve(root, PurePosixPath("工作台/catalog.json")).read_text(encoding="utf-8"))
+                    item = next((row for row in catalog["items"] if row["id"] == iid and row["format"] in OFFICE), None)
+                    if item is None:
+                        raise ApiError(404, "资料未登记")
+                    state = "pending" if _can_convert() else "disabled"
+                    if item.get("preview_href"):
+                        state = "ready"
+                    else:
+                        entry = load_manifest(root)["items"].get(item["path"], {})
+                        if state == "pending" and entry.get("ok") is False:
+                            info = _material(root, PurePosixPath(item["path"])).stat()
+                            if entry.get("mtime_ns") == info.st_mtime_ns and entry.get("size") == info.st_size:
+                                state = "failed"
+                    return self._json(200, {"ok": True, "data": {"state": state, "href": item.get("preview_href")}})
                 if method == "GET" and path == "/api/trash":
                     return self._json(200, {"ok": True, "data": trash_items(root, config)})
                 if method == "GET" and path == "/api/label/queue":
@@ -3005,7 +2997,7 @@ def make_handler(root=ROOT, *, credentials=None, allowed_hosts=(), base_path="/"
                     raise ApiError(405, "不支持的请求")
                 if path == "/api/material/upload":
                     # 令牌不会被浏览器自动带上，凭令牌的脚本上传不必核同源；网页上传照常只收工作台页面发出的请求。
-                    if not (self._via_token or self._same_origin()):
+                    if not self._same_origin():
                         raise ApiError(403, "只接受工作台页面发出的请求")
                     return self._upload(query)
                 if not self._same_origin():
@@ -3375,7 +3367,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("index", help="更新资料索引与题库、考试只读快照")
     commands.add_parser("check", help="检查索引引用与隐私边界")
-    convert = commands.add_parser("convert", help="把已登记的 Word 与 PPT 经 WPS Office（wpscli）资料转成预览 PDF")
+    convert = commands.add_parser("convert", help="使用 Gotenberg 或 WPS 把 Word 与 PPT 转成预览 PDF")
     convert.add_argument("--limit", type=int, help="本次最多转换的文件数")
     convert.add_argument("--path", action="append", help="只转换指定的资料路径（可重复）")
     convert.add_argument("--retry-failed", action="store_true", help="重试此前失败且未改动的文件")
