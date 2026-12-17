@@ -21,3 +21,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra > /tmp/tex-install.log
           source .venv/bin/activate
           python qb doctor
+          python -c 'from qbank.latex_theme import render_document; print(render_document("计算 $1+1$。"))' > /tmp/example.tex
+          cd /tmp
+          xelatex -interaction=nonstopmode -halt-on-error -no-shell-escape example.tex > typeset.log || { tail -50 typeset.log; exit 1; }
+          test -s example.pdf

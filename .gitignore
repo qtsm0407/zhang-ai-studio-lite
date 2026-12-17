@@ -20,3 +20,17 @@ scratch/
 *.pdf
 *.docx
 *.pptx
+
+/工作台/catalog.js
+/工作台/主题/
+/工作台/题库/
+/工作台/考试/
+/上传/
+/课程/
+/资料删除记录.json
+*.lock
+*.sqlite*
+*.tmp
+*.log
+/分类/.cache*
+/分类/小问标注.json
