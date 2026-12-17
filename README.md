@@ -31,6 +31,7 @@ sudo apt-get update
 sudo apt-get install -y git python3-venv openssl curl caddy
 sudo useradd --system --user-group --no-create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
 sudo install -d -o studio -g studio -m 755 /opt/studio
+cd /opt
 sudo -u studio git clone https://github.com/qtsm0407/zhang-ai-studio-lite.git /opt/studio
 cd /opt/studio
 sudo -u studio python3 -m venv .venv

@@ -8,6 +8,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - run: |
           python3 -m venv .venv
           source .venv/bin/activate
@@ -30,6 +32,7 @@ jobs:
           sudo useradd --system --user-group --no-create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
           sudo install -d -o studio -g studio -m 755 /opt/studio
           git bundle create /tmp/studio.bundle HEAD
+          cd /tmp
           sudo -u studio git clone /tmp/studio.bundle /opt/studio
           test "$(sudo -u studio git -C /opt/studio rev-parse HEAD)" = "$GITHUB_SHA"
           cd /opt/studio
