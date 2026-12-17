@@ -1,0 +1,8 @@
+{
+  "slug": "classroom",
+  "name": "课堂练习",
+  "version": "1.0.0",
+  "entry": "template.tex",
+  "description": "紧凑、清晰的单课时练习",
+  "defaults": {"accent": "2E6BFF"}
+}

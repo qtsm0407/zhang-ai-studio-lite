@@ -1,0 +1,3 @@
+# qb MCP 服务（qbank/mcp_server.py）的可选依赖；qb 本身不需要。
+# 官方 MCP Python SDK v2（MCPServer，支持 2026-07-28 与旧版 initialize 客户端）。
+mcp==2.2.0

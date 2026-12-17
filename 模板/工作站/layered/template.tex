@@ -1,0 +1,19 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor,tcolorbox,fancyhdr}
+\definecolor{accent}{HTML}{6D55E8}\definecolor{soft}{HTML}{F1EEFF}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{accent}\VAR{ kind }}\rhead{\VAR{ generated_at }}\cfoot{\thepage}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\centering\LARGE\bfseries \VAR{ title }\par}\vspace{0.8em}
+\BLOCK{ for question in questions }
+\begin{tcolorbox}[colback=soft,colframe=accent!35,boxrule=.5pt,arc=2mm,title={第 \VAR{ loop.index } 题 · 难度 \VAR{ question.difficulty }}]
+\VAR{ question.stem }
+\BLOCK{ if show_answers }
+\tcblower\textcolor{accent}{\bfseries 参考答案}\quad \VAR{ question.answer }\par\smallskip \VAR{ question.solution }
+\BLOCK{ else }
+\vspace{\VAR{ question.answer_space }\baselineskip}
+\BLOCK{ endif }
+\end{tcolorbox}\vspace{0.45em}
+\BLOCK{ endfor }
+\end{document}

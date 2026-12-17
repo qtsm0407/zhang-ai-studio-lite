@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="教学工作台：按教材章节浏览、预览、下载教学资料，查看试卷分析与同类题池，浏览题库、组卷导出与修改标签。">
+  <meta name="color-scheme" content="light dark">
+  <title>教学工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script src="vendor/marked/marked.umd.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="render.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="bank.js" defer></script>
+  <script src="label.js" defer></script>
+  <script src="exam.js" defer></script>
+  <script src="theme.js" defer></script>
+  <script src="upload.js" defer></script>
+  <script src="analysis.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <aside class="sidebar" aria-label="工作台导航">
+    <div class="brand-row">
+      <a class="brand" href="#/library"><span class="brand-mark" aria-hidden="true">教</span><span class="brand-text">教学工作台<small>我的个人工作站</small></span></a>
+      <button type="button" class="nav-collapse" id="nav-collapse" aria-label="收起侧栏" aria-expanded="true" title="收起侧栏"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5M3.5 2.5v11"/></svg></button>
+    </div>
+    <div class="nav-search">
+      <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.1 3.1"/></svg>
+      <label class="sr-only" for="nav-search">筛选导航</label>
+      <input id="nav-search" type="search" placeholder="筛选导航" autocomplete="off">
+    </div>
+    <nav class="nav" aria-label="工作台导航">
+      <p class="nav-label">资料库</p>
+      <div class="nav-group" id="nav-library"></div>
+      <p class="nav-label">考试</p>
+      <div class="nav-group" id="nav-exams"></div>
+      <p class="nav-label">题库</p>
+      <div class="nav-group" id="nav-bank"></div>
+      <p class="nav-label">主题</p>
+      <div class="nav-group" id="nav-themes"></div>
+      <p class="nav-label">管理</p>
+      <div class="nav-group"><button type="button" class="nav-item" id="open-trash" aria-haspopup="dialog">已删除</button></div>
+    </nav>
+    <div class="analysis-switch" id="analysis-switch" hidden>
+      <p class="analysis-state" id="analysis-state" role="status" aria-live="polite"></p>
+      <div class="analysis-actions">
+        <button type="button" class="capsule compact" id="analysis-toggle">开始试卷分析</button>
+        <button type="button" class="text-button" id="analysis-results" aria-haspopup="dialog" hidden>分析结果</button>
+      </div>
+    </div>
+    <div class="account-actions" id="account-actions" hidden>
+      <button type="button" class="text-button" id="logout" hidden>退出登录</button>
+      <a class="text-button" id="login-again" href="../login" hidden>重新登录</a>
+      <p id="account-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+  <button type="button" class="nav-expand" id="nav-expand" aria-label="展开侧栏" title="展开侧栏" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5M12.5 2.5v11"/></svg></button>
+
+  <main id="main" tabindex="-1">
+    <section id="view-library" class="view with-rail" aria-labelledby="library-title">
+      <header class="page-header"><div class="wrap">
+        <p class="eyebrow" id="library-eyebrow">资料库</p>
+        <h1 id="library-title">全部资料</h1>
+        <p class="lead" id="library-lead"></p>
+      </div></header>
+      <div class="sentinel" aria-hidden="true"></div>
+      <div class="toolbar"><div class="wrap">
+        <form class="filters" role="search" id="library-form">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.1 3.1"/></svg>
+            <label class="sr-only" for="library-search">搜索资料</label><input id="library-search" type="search" placeholder="搜索标题、课题或文件夹" autocomplete="off">
+            <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
+          </div>
+          <div class="popup"><label class="sr-only" for="library-format">文件格式</label><select id="library-format"><option value="">所有格式</option><option value="pdf">PDF</option><option value="word">Word</option><option value="ppt">PPT</option><option value="md">Markdown</option><option value="html">HTML 课件</option></select></div>
+          <div class="popup popup-wide toc-jump"><label class="sr-only" for="library-jump" id="library-jump-label">跳到</label><select id="library-jump"></select></div>
+          <button type="button" class="toolbar-button" id="upload-open" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10.2V2.6M4.9 5.6 8 2.5l3.1 3.1"/><path d="M2.7 9.6v2.3a1.7 1.7 0 0 0 1.7 1.7h7.2a1.7 1.7 0 0 0 1.7-1.7V9.6"/></svg>上传</button>
+        </form>
+        <div class="chips" id="library-types" role="group" aria-label="资料类型"></div>
+        <div class="chips chips-sub" id="library-subtypes" role="group" aria-label="细类" hidden></div>
+      </div></div>
+      <div class="content"><div class="wrap library-layout">
+        <aside class="rail" id="library-rail" aria-label="分类">
+          <div class="rail-section" role="group" aria-labelledby="library-kinds-label">
+            <p class="rail-label" id="library-kinds-label">类型</p>
+            <div class="kind-list" id="library-kinds"></div>
+          </div>
+          <nav class="rail-section toc" id="library-toc" aria-labelledby="library-toc-label">
+            <p class="rail-label" id="library-toc-label">本章目录</p>
+            <ol class="toc-list" id="library-toc-list"></ol>
+          </nav>
+        </aside>
+        <div class="library-main">
+          <div class="section-header"><span id="library-count" role="status" aria-live="polite"></span><button type="button" class="text-button" id="library-zip">打包下载</button></div>
+          <div id="library-list" class="group-stack"></div>
+          <div id="library-more" class="more" hidden aria-hidden="true"></div>
+          <div id="library-empty" class="empty" hidden>
+            <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12.5"/><path d="m30.5 30.5 9 9"/><path d="M16.5 21h9"/></svg>
+            <h2 id="library-empty-title">没有找到匹配的资料</h2><p id="library-empty-text">试试较短的关键词，或清除筛选条件。</p><button id="library-reset" class="capsule" type="button">清除筛选</button>
+          </div>
+          <p id="catalog-error" class="error" role="alert" hidden></p>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="view-bank" class="view" hidden aria-labelledby="bank-title">
+      <header class="page-header"><div class="wrap">
+        <p class="eyebrow" id="bank-eyebrow">题库</p>
+        <h1 id="bank-title">题库</h1>
+        <p class="lead" id="bank-lead"></p>
+      </div></header>
+      <div class="sentinel" aria-hidden="true"></div>
+      <div class="toolbar" id="bank-toolbar"><div class="wrap">
+        <form class="filters" role="search" id="bank-form">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.1 3.1"/></svg>
+            <label class="sr-only" for="bank-search">搜索题目</label><input id="bank-search" type="search" placeholder="搜索题干、题号或出处" autocomplete="off">
+            <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
+          </div>
+          <div class="popup"><label class="sr-only" for="bank-part">来源</label><select id="bank-part"><option value="">所有来源</option></select></div>
+          <div class="popup"><label class="sr-only" for="bank-type">题型</label><select id="bank-type"><option value="">所有题型</option></select></div>
+          <div class="popup"><label class="sr-only" for="bank-difficulty">难度</label><select id="bank-difficulty"><option value="">所有难度</option></select></div>
+          <div class="popup popup-wide"><label class="sr-only" for="bank-topic">探究点</label><select id="bank-topic"><option value="">所有探究点</option></select></div>
+        </form>
+        <div class="chips chips-wrap">
+          <button type="button" class="chip toggle" id="bank-usable" aria-pressed="true">只看可用</button>
+          <button type="button" class="chip toggle" id="bank-answers" aria-pressed="false">显示答案</button>
+          <span class="legend">难度为规则推断；探究点注明来源，发现错误可修改标签</span>
+        </div>
+      </div></div>
+      <div class="content"><div class="wrap">
+        <div class="section-header"><span id="bank-count" role="status" aria-live="polite"></span><span id="bank-order">按课时排列</span></div>
+        <div id="bank-overview" class="shelf-grid" hidden></div>
+        <div id="bank-list" class="group-stack"></div>
+        <div id="bank-more" class="more" hidden aria-hidden="true"></div>
+        <div id="bank-empty" class="empty" hidden>
+          <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12.5"/><path d="m30.5 30.5 9 9"/><path d="M16.5 21h9"/></svg>
+          <h2 id="bank-empty-title">没有找到匹配的题目</h2><p id="bank-empty-text">试试较短的关键词，或清除筛选条件。</p><button id="bank-reset" class="capsule" type="button">清除筛选</button>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="view-basket" class="view" hidden aria-labelledby="basket-title">
+      <header class="page-header"><div class="wrap">
+        <p class="eyebrow">题库</p>
+        <h1 id="basket-title">选题篮</h1>
+        <p class="lead" id="basket-lead"></p>
+      </div></header>
+      <div class="content"><div class="wrap">
+        <div class="basket-actions" id="basket-actions">
+          <div class="basket-settings" id="basket-settings">
+            <div class="basket-setting">
+              <span class="basket-setting-label" id="basket-template-label">版式</span>
+              <div class="segmented" role="group" aria-labelledby="basket-template-label" id="basket-template"></div>
+            </div>
+            <label class="basket-setting basket-text"><span class="basket-setting-label">标题</span><input type="text" id="basket-title" maxlength="40" autocomplete="off" spellcheck="false"></label>
+            <label class="basket-setting basket-text wide"><span class="basket-setting-label">副标题</span><input type="text" id="basket-subtitle" maxlength="60" autocomplete="off" spellcheck="false" placeholder="可不填"></label>
+            <div class="basket-setting">
+              <span class="basket-setting-label" id="basket-version-label">版本</span>
+              <div class="segmented" role="group" aria-labelledby="basket-version-label">
+                <button type="button" id="basket-mode-student" aria-pressed="true">学生版</button>
+                <button type="button" id="basket-mode-teacher" aria-pressed="false">教师版</button>
+              </div>
+            </div>
+            <button type="button" class="chip toggle basket-source" id="basket-hide-source" aria-pressed="true">隐藏题目来源</button>
+          </div>
+          <div class="basket-buttons">
+            <button type="button" class="capsule primary" id="basket-pdf">下载 PDF</button>
+            <button type="button" class="capsule" id="basket-tex">下载 LaTeX</button>
+            <span class="action-gap" aria-hidden="true"></span>
+            <button type="button" class="capsule secondary" id="basket-copy-ids">复制题号</button>
+            <button type="button" class="capsule secondary" id="basket-copy-command">复制 qb 命令</button>
+            <button type="button" class="capsule danger" id="basket-clear">清空</button>
+          </div>
+        </div>
+        <div id="basket-list" class="group-stack"></div>
+        <div id="basket-empty" class="empty" hidden>
+          <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17h28l-3 20a3 3 0 0 1-3 2.6H16a3 3 0 0 1-3-2.6z"/><path d="M18 17l4-8M30 17l-4-8"/></svg>
+          <h2>选题篮是空的</h2><p>在题库中点题目右上角的 ＋ 加入。</p><a class="capsule" href="#/bank">去题库</a>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="view-exam" class="view with-rail has-filters" hidden aria-labelledby="exam-title">
+      <header class="page-header"><div class="wrap">
+        <p class="eyebrow" id="exam-eyebrow">考试</p>
+        <h1 id="exam-title">试卷分析</h1>
+        <p class="lead" id="exam-lead"></p>
+        <ol class="stages exam-stages" id="exam-stages" aria-label="进度"></ol>
+        <p class="exam-note" id="exam-note" hidden></p>
+      </div></header>
+      <div class="sentinel" aria-hidden="true"></div>
+      <div class="toolbar exam-toolbar"><div class="wrap">
+        <div class="chips" id="exam-filter-chips" role="group" aria-label="筛选题目"></div>
+        <div class="popup popup-wide toc-jump"><label class="sr-only" for="exam-jump">跳到</label><select id="exam-jump"></select></div>
+      </div></div>
+      <div class="content"><div class="wrap library-layout">
+        <aside class="rail" id="exam-rail" aria-label="题目分类">
+          <div class="rail-section" role="group" aria-labelledby="exam-filters-label">
+            <p class="rail-label" id="exam-filters-label">题目</p>
+            <div class="kind-list" id="exam-filters"></div>
+          </div>
+          <nav class="rail-section toc" id="exam-toc" aria-labelledby="exam-toc-label">
+            <p class="rail-label" id="exam-toc-label">试卷结构</p>
+            <ol class="toc-list" id="exam-toc-list"></ol>
+          </nav>
+        </aside>
+        <div class="library-main">
+          <div id="exam-stats" class="exam-stats group" hidden></div>
+          <div class="section-header exam-list-header"><span id="exam-count" role="status" aria-live="polite"></span><nav class="segmented exam-view-switch" id="exam-view-switch" aria-label="分析视图" hidden><a id="exam-view-list" href="#/exams">逐题列表</a><a id="exam-view-all" href="#/exams">整卷总览</a><a id="exam-view-conflict" href="#/exams">冲突裁决</a><a id="exam-view-feedback" href="#/exams">反馈待办</a></nav></div>
+          <div id="exam-groups" class="group-stack"></div>
+          <div id="exam-empty" class="empty" hidden>
+            <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="8" width="26" height="32" rx="4"/><path d="M17 18h14M17 25h14M17 32h8"/></svg>
+            <h2 id="exam-empty-title"></h2><p id="exam-empty-text"></p><a class="capsule" id="exam-empty-action" href="#/exams">回到全部考试</a>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="view-label" class="view" hidden aria-labelledby="label-title">
+      <header class="page-header"><div class="wrap">
+        <p class="eyebrow">题库</p>
+        <h1 id="label-title">标签管理</h1>
+        <p class="lead" id="label-lead"></p>
+      </div></header>
+      <div class="sentinel" aria-hidden="true"></div>
+      <div class="toolbar"><div class="wrap">
+        <div class="chips" id="label-scopes" role="group" aria-label="标注范围"></div>
+        <div class="chips" id="label-states" role="group" aria-label="标注状态"></div>
+      </div></div>
+      <div class="content"><div class="wrap">
+        <div id="label-stage"></div>
+      </div></div>
+    </section>
+
+    <section id="view-themes" class="view" hidden aria-labelledby="themes-title">
+      <header class="page-header"><div class="wrap">
+        <p class="eyebrow">主题</p>
+        <h1 id="themes-title">课件主题</h1>
+        <p class="lead" id="themes-lead"></p>
+      </div></header>
+      <div class="content"><div class="wrap">
+        <nav class="theme-picker" id="theme-picker" aria-label="主题"></nav>
+        <div id="theme-detail" hidden>
+          <div id="theme-detail-head"></div>
+          <p class="theme-summary">默认交付静态 PPTX 与 LaTeX / PDF。PPT 从空白文稿逐页自主设计，公式使用原生可编辑 OMML；LaTeX 可复用这里的主题包。题解分开、保留书写留白，方法总结后置。下方预览为 PDF；PPT 设计示例供参考，历史模板仅用于复现旧稿。</p>
+          <div class="theme-stage"><iframe id="theme-frame" title="静态 PDF 样张预览（题目与解答分开，可翻页）"></iframe></div>
+          <div id="theme-detail-body"></div>
+        </div>
+        <div id="themes-empty" class="empty" hidden>
+          <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7a17 17 0 1 0 0 34c2.6 0 4.1-1.4 4.1-3.4 0-2.5-2.1-3.3-2.1-5.6 0-2.4 1.8-3.9 4.1-3.9h3.5a7.4 7.4 0 0 0 7.4-7.4C41 13.7 33.4 7 24 7z"/></svg>
+          <h2>主题目录还没有生成</h2><p id="themes-empty-text"></p>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <dialog id="quicklook" class="quicklook" aria-labelledby="ql-title">
+    <header class="ql-bar">
+      <div class="ql-heading"><span id="ql-icon" aria-hidden="true"></span><div class="ql-titles"><h2 id="ql-title"></h2><p id="ql-path"></p></div></div>
+      <div class="ql-actions">
+        <button type="button" class="icon-button" id="ql-prev" aria-label="上一份"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+        <button type="button" class="icon-button" id="ql-next" aria-label="下一份"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
+        <a class="icon-button" id="ql-download" aria-label="下载原件" title="下载原件"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a>
+        <button type="button" class="icon-button" id="ql-copy" aria-label="复制路径"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5"/><path d="M7.5 5.5h4.5a2 2 0 0 1 2 2V12a2 2 0 0 1-2 2H7.5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/></svg></button>
+        <button type="button" class="text-button delete-action" id="ql-delete">删除</button>
+        <a class="capsule secondary" id="ql-pdf" download hidden>下载 PDF</a>
+        <a class="capsule secondary" id="ql-open" target="_blank" rel="noopener">新标签页打开</a>
+        <button type="button" class="icon-button" id="ql-close" aria-label="关闭预览"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </header>
+    <div class="ql-body" id="ql-body" tabindex="-1" autofocus></div>
+  </dialog>
+
+  <dialog id="trash" class="trash-dialog" aria-labelledby="trash-title" aria-describedby="trash-description">
+    <header class="trash-header"><h2 id="trash-title">已删除</h2><button type="button" class="capsule secondary" id="trash-close" autofocus>关闭</button></header>
+    <p id="trash-description" class="muted-text">原件和历史记录保留，可逐项恢复。</p>
+    <p id="trash-status" role="status" aria-live="polite"></p>
+    <button type="button" class="capsule secondary" id="trash-retry" hidden>重新载入</button>
+    <div id="trash-list" class="group-stack"></div>
+  </dialog>
+
+  <dialog id="label-editor" class="trash-dialog label-editor" aria-labelledby="label-editor-title" aria-describedby="label-editor-current">
+    <form id="label-editor-form">
+      <h2 id="label-editor-title">修改标签</h2>
+      <p id="label-editor-current" class="muted-text"></p>
+      <div id="label-editor-picker"></div>
+      <p id="label-editor-status" role="status" aria-live="polite"></p>
+      <div class="label-editor-actions">
+        <button type="button" class="capsule secondary" id="label-editor-cancel">取消</button>
+        <button type="submit" class="capsule primary" id="label-editor-save" disabled>保存修改</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="upload" class="upload-dialog" aria-labelledby="upload-title">
+    <h2 id="upload-title" class="upload-title">上传资料</h2>
+    <div class="upload-body">
+      <button type="button" class="upload-drop" id="upload-drop">
+        <svg class="upload-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 20.5V5.5M10.5 11 16 5.5l5.5 5.5"/><path d="M5.5 18.5v5A2.5 2.5 0 0 0 8 26h16a2.5 2.5 0 0 0 2.5-2.5v-5"/></svg>
+        <span class="upload-drop-title"><span class="upload-drag">把文件拖到这里，或</span><span class="upload-pick">选择文件</span></span>
+        <span class="upload-hint" id="upload-hint">PDF、Word、PPT、HTML、Markdown，单个不超过 200 MB</span>
+      </button>
+      <input type="file" id="upload-input" multiple hidden>
+      <ul class="upload-list" id="upload-list" aria-label="要上传的文件" hidden></ul>
+    </div>
+    <div class="upload-fields">
+      <label class="upload-field"><span>教材</span><select id="upload-book"></select></label>
+      <label class="upload-field"><span>章</span><select id="upload-chapter"></select></label>
+      <label class="upload-field"><span>类型</span><select id="upload-type"></select></label>
+    </div>
+    <div class="upload-foot">
+      <p class="upload-summary" id="upload-summary" role="status" aria-live="polite"></p>
+      <button type="button" class="capsule secondary" id="upload-cancel">取消</button>
+      <button type="button" class="capsule primary" id="upload-start" disabled>上传</button>
+    </div>
+  </dialog>
+
+  <dialog id="analysis" class="trash-dialog" aria-labelledby="analysis-title">
+    <header class="trash-header"><h2 id="analysis-title">分析结果</h2><button type="button" class="capsule secondary" id="analysis-done" autofocus>完成</button></header>
+    <p id="analysis-status" class="muted-text" role="status" aria-live="polite"></p>
+    <div id="analysis-list" class="group-stack"></div>
+  </dialog>
+
+  <iframe name="download-frame" id="download-frame" title="下载" hidden></iframe>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" data-tone="ok">
+    <svg class="toast-icon icon-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4"/></svg>
+    <svg class="toast-icon icon-error" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.5v4.2M8 11.2v.3"/></svg>
+    <span id="toast-text"></span>
+  </div>
+</body>
+</html>

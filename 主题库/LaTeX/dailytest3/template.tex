@@ -1,0 +1,49 @@
+% LaTeX 主题「试卷」（主题库/LaTeX/paper）。qb bank tex --template paper 把 __…__ 占位符换成标题、题目等（qbank/latex_theme.py），
+% 正文由 \qsection 与 question 环境组成。版式：A4 单栏，标题居中，班级、姓名、座号、得分栏；按单选、多选、填空、解答分大题；
+% 学生版每题后留作答空间、一道题不跨页；教师版每题后附【答案】【解析】。只用各平台都有的宏包，字体由 CTeX 按平台选择。
+\documentclass[UTF8,a4paper,zihao=5]{ctexart}
+\xeCJKsetup{CJKmath=true}
+\usepackage[left=2.1cm,right=2.1cm,top=2.2cm,bottom=2.2cm,headheight=15pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,color,fancyhdr}
+\graphicspath{__GRAPHICS_PATH__}
+
+\def\qmode{__MODE__}\def\qstudentmode{student}
+\newif\ifqstudent \ifx\qmode\qstudentmode \qstudenttrue \fi
+\def\qedition{__EDITION__}
+\def\qsubtitle{__SUBTITLE__}
+\definecolor{qbkey}{rgb}{0.55,0.12,0.12}
+\definecolor{qbgray}{gray}{0.42}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+\linespread{1.3}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{}
+\fancyhead[R]{}
+\fancyfoot[C]{\songti\small 第 \thepage 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{qbfirst}{\fancyhf{}\fancyfoot[C]{\songti\small 第 \thepage 页}\renewcommand{\headrulewidth}{0pt}}
+
+% 大题：“一、单项选择题（本大题共 4 小题。……）”
+\newcommand{\qsection}[2]{\par\addvspace{1.1em}\noindent{\heiti\bfseries #1}{\songti #2}\par\nopagebreak\addvspace{0.4em}}
+% 一道题：题号加粗；学生版整题连同留白放进一个盒子，不跨页
+\newenvironment{question}[1]{\par\addvspace{0.7em}\noindent\ifqstudent\begin{minipage}{\linewidth}\setlength{\parskip}{0.25em}\fi\textbf{#1.}\ }{\ifqstudent\end{minipage}\fi\par}
+\newcommand{\qsource}[1]{\par\hfill{\footnotesize\color{qbgray}（#1）}}
+\newcommand{\qspace}[1]{\par\vspace{#1}}
+\newcommand{\qanswer}[1]{\par\noindent{\color{qbkey}\textbf{【答案】}#1}}
+\newcommand{\qsolution}[1]{\par\noindent{\color{qbkey}\textbf{【解析】}}#1}
+
+\begin{document}
+\thispagestyle{qbfirst}
+\begin{center}
+  {\zihao{3}\heiti\bfseries __TITLE__\ifx\qedition\empty\else（\qedition）\fi\par}
+  \ifx\qsubtitle\empty\else\vspace{0.35em}{\songti __SUBTITLE__\par}\fi
+  \vspace{0.8em}
+  {\songti 班级\ \underline{\hspace{2.8cm}}\qquad 姓名\ \underline{\hspace{2.8cm}}\qquad 座号\ \underline{\hspace{1.6cm}}\qquad 得分\ \underline{\hspace{2cm}}\par}
+\end{center}
+\vspace{0.1em}\hrule height 0.6pt\vspace{0.2em}
+
+__BODY__
+
+\end{document}

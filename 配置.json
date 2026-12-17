@@ -1,0 +1,335 @@
+{
+  "schema": "qb-config/v0.2",
+  "note": "两个默认根相对仓库目录，不依赖当前工作目录；paths 相对仓库根，exams/profiles 相对 private_root，原件相对 originals_root。环境变量 QB_ORIGINALS_ROOT / QB_PRIVATE_ROOT 可覆盖。iCloud 原目录保留只读。",
+  "originals_root": "教学资料",
+  "private_root": "私有资料/学情",
+  "originals": {
+    "quanpin_book": "备课/2026-2027（上）全品学练考 高中数学 必修第一册 RJA",
+    "zxxk_dir": "备课/外部题源/学科网",
+    "zxxk_manifest": "备课/外部题源/学科网/清单.json"
+  },
+  "book": "全品学练考 高中数学 必修第一册 RJA",
+  "grade_label": "高一数学",
+  "roster": {
+    "glob": "~/Desktop/*名单*.xlsx",
+    "columns": {
+      "name": "姓名",
+      "sno": "学号"
+    },
+    "class_from_sheet_title": "高一年级(\\d+)班",
+    "note": "花名册以桌面官方 Excel 为准，脚本只读；学号解析不到时档案 sno 为 null 并标注"
+  },
+  "score_bands": [
+    {
+      "name": "基础段",
+      "min": 0,
+      "max": 35,
+      "min_ratio": 0,
+      "max_ratio": 0.45,
+      "analyze": [
+        "基础"
+      ],
+      "fallback_analyze": [
+        "中档"
+      ],
+      "min_targets": 2,
+      "difficulties": [
+        "基础"
+      ],
+      "skip_final_problems": true,
+      "mother_first": true
+    },
+    {
+      "name": "中档段",
+      "min": 35,
+      "max": 55,
+      "min_ratio": 0.45,
+      "max_ratio": 0.75,
+      "analyze": [
+        "基础",
+        "中档"
+      ],
+      "half_weight": [
+        "较难"
+      ],
+      "difficulties": [
+        "基础",
+        "中档"
+      ],
+      "skip_final_problems": false,
+      "mother_first": true
+    },
+    {
+      "name": "拔尖段",
+      "min": 55,
+      "max": 150,
+      "min_ratio": 0.75,
+      "max_ratio": 1.01,
+      "analyze": [
+        "基础",
+        "中档",
+        "较难",
+        "压轴"
+      ],
+      "difficulties": [
+        "中档",
+        "较难"
+      ],
+      "skip_final_problems": false,
+      "mother_first": false
+    }
+  ],
+  "error_codes": {
+    "A": {
+      "label": "概念、定义不清",
+      "mother": true,
+      "practice_difficulty_shift": -1,
+      "keypoint": "先回到定义，逐字核对概念的每个条件，再做题。"
+    },
+    "B": {
+      "label": "没有思路、方法不会",
+      "mother": true,
+      "practice_difficulty_shift": 0,
+      "keypoint": "先照着母题写一遍完整步骤，再独立完成巩固题。"
+    },
+    "C": {
+      "label": "会做但算错",
+      "mother": false,
+      "practice_difficulty_shift": 0,
+      "keypoint": "每一步算完回代检验，尤其是符号与端点。"
+    },
+    "D": {
+      "label": "审题漏条件、漏情况",
+      "mother": true,
+      "practice_difficulty_shift": 0,
+      "keypoint": "动笔前把题目条件逐条抄在旁边，分类讨论先列全情况再算。"
+    },
+    "E": {
+      "label": "会做但书写不规范、步骤缺失",
+      "mother": false,
+      "practice_difficulty_shift": 0,
+      "keypoint": "按教师版的规范解答逐行对照，缺哪一步就补哪一步。"
+    },
+    "F": {
+      "label": "未作答、放弃",
+      "mother": true,
+      "practice_difficulty_shift": -1,
+      "keypoint": "先做母题建立信心，巩固题只求写出第一步。"
+    },
+    "?": {
+      "label": "错因待确认",
+      "mother": true,
+      "practice_difficulty_shift": 0,
+      "keypoint": "错因待教师确认。"
+    }
+  },
+  "selection": {
+    "max_targets": 4,
+    "problems_per_target_mother": 1,
+    "problems_per_target_practice": 1,
+    "class_share_cap": 0.25,
+    "exclude_prefixes_for_practice": [],
+    "mother_prefixes": [
+      "dx"
+    ],
+    "practice_prefixes": [
+      "lx",
+      "by",
+      "js",
+      "cp",
+      "cb",
+      "zx",
+      "gz",
+      "zb",
+      "kj",
+      "bd",
+      "zi"
+    ],
+    "require_solution_for_teacher_version": true,
+    "allow_lesson_fallback": false,
+    "require_exam_pool": true,
+    "pool_priority_stars": 4
+  },
+  "layout": {
+    "front_items_max": 4,
+    "back_items_max": 4,
+    "pages_required": 2,
+    "shrink_steps": [
+      1.0,
+      0.8,
+      0.6,
+      0.45
+    ],
+    "space_by_type_cm": {
+      "单选题": 0.6,
+      "多选题": 0.6,
+      "填空题": 1.2,
+      "解答题": 3.2,
+      "综合题": 3.0
+    },
+    "teacher_pages_max": 4,
+    "note": "学生练习版必须整整 2 页（先缩留白，再去掉优先级最低的同类题）；教师解析版不删内容，逐级紧缩，超过 2 页标记 ⚠️，超过 teacher_pages_max 才判失败。"
+  },
+  "check": {
+    "min_pair_distinct_avg": 0.75,
+    "note": "同班两两不同题占比平均 ≥ 0.75；单题被选人数 ≤ selection.class_share_cap × 班级人数；学生版 PDF 全部 layout.pages_required 页；与历史已发题重复 0"
+  },
+  "paths": {
+    "bank_index": "题库/必修1/index.json",
+    "topic_tags": "题库/必修1/主题标注.json",
+    "vocab": "题库/必修1/标签词表.json",
+    "exams": "考卷",
+    "profiles": "学情档案",
+    "inbox": "收件箱",
+    "exam_public": "考试",
+    "templates": "模板",
+    "latex_themes": "主题库/LaTeX",
+    "xelatex": "/Library/TeX/texbin/xelatex",
+    "taxonomy": "分类/分类树.json",
+    "topic_map": "分类/探究点_to_知识点.json",
+    "log": "日志/操作日志.jsonl",
+    "classification_vocab": "分类/探究点.json",
+    "classification_gold": "分类/金标准.json",
+    "classification_gold_candidates": "分类/验收集候选.json",
+    "classification_dev": "分类/开发集.json",
+    "classification_pending": "分类/待核对.json",
+    "subpart_tags": "分类/小问标注.json",
+    "knowledge_lessons": "分类/知识点_to_课时.json",
+    "knowledge_chapters": "分类/知识点_to_章节.json",
+    "zxxk_manifest": "题库/来源清单/学科网.json",
+    "zxxk_layouts": "题库/来源清单/版式.json"
+  },
+  "classification": {
+    "agent_can_replace_machine": true,
+    "agent_labels_accepted": true,
+    "knn_neighbors": 5,
+    "knn_min_score": 0.35,
+    "knn_min_margin": 0.1,
+    "knn_high_score": 0.6,
+    "gold_size": 100,
+    "gold_min_precision": 0.9,
+    "gold_sample_chapters": [
+      1,
+      2
+    ],
+    "gold_sample_seed": 20260926,
+    "summary_lesson_markers": [
+      "zj",
+      "wk"
+    ],
+    "propose_limit": 60,
+    "min_practice_per_topic": 15,
+    "note": "验收集=练习题随机样本经教师逐题确认；门槛只看正文课精确率（弃权不算错），覆盖率另报；总结课（lesson_id 第二段以 summary_lesson_markers 开头）单列不计门槛。旧导学案 100 题为开发集。"
+  },
+  "review": {
+    "agent_pool_decisions_accepted": true,
+    "note": "AI 题池决定是否进活动题池（对应 2026-09-28 classification.agent_labels_accepted 的标签授权先例）；置 false 降级为纯建议模式。低置信永远仅建议、第二层 AI 确认永不生效，这两条写死在 qbank/exam_pool.py 的 _agent_effective，不受本开关放大。"
+  },
+  "ingest": {
+    "max_zip_bytes": 67108864,
+    "max_zip_members": 2000,
+    "draft_dir": "scratch/入库草稿",
+    "default_difficulty": "中档",
+    "compile_default": true,
+    "sample_size": 20
+  },
+  "exam": {
+    "min_pool": 5,
+    "layer2_min_sim": 0.3,
+    "layer2_max": 20,
+    "layer2_score_cap": 60,
+    "sim_scale": 0.6,
+    "weights": {
+      "text": 0.45,
+      "type": 0.15,
+      "difficulty": 0.15,
+      "label": 0.15,
+      "source": 0.1
+    },
+    "matching": {
+      "require_same_type": true,
+      "allow_cross_type": false,
+      "require_explicit_basis": true
+    },
+    "difficulty_by_rate": {
+      "基础": 0.7,
+      "中档": 0.4
+    },
+    "unknown_difficulty": "中档",
+    "discrimination_min_n": 20,
+    "discrimination_share": 0.27,
+    "histogram_bins": 10,
+    "note": "题池：默认第一层为同探究点且同题型，第二层收同探究点跨题型或同小节相似候选（均需教师确认）；显式把 allow_cross_type 改为 true 才允许选题流程放宽题型过滤，候选仍保留 needs_review 证据；require_explicit_basis=true 时历史未记录匹配依据的候选必须重建题池或教师确认。匹配分只用于排序；不足 min_pool 道报缺。实测难度按全班得分率；人数少于 discrimination_min_n 时区分度只显示、不参与排序。分数段按 score_bands 的 min_ratio/max_ratio（占试卷 full_total）；考卷未登记 full_total 时退回 min/max 原始分并警告。"
+  },
+  "source": {
+    "suggest_similarity": 0.9
+  },
+  "dedupe": {
+    "similarity_threshold": 0.85
+  },
+  "growth": {
+    "roster_map": "名册映射.json",
+    "threshold": 0.5,
+    "window": 3,
+    "rate_floor": 0.2,
+    "verdict_se": {
+      "明显": 2.0,
+      "可能": 1.0
+    },
+    "min_units": 6,
+    "easy_margin": 0.1,
+    "topic_min_units": 3,
+    "topic_residual": 0.15
+  },
+  "sheets": {
+    "root": "答题卡",
+    "default_template": "智学网原卷截图",
+    "jpeg_quality": 82,
+    "templates": {
+      "智学网原卷截图": {
+        "mask": [
+          [
+            0.035,
+            0.068,
+            0.3,
+            0.112
+          ],
+          [
+            0.29,
+            0.083,
+            0.458,
+            0.233
+          ],
+          [
+            0.32,
+            0.0,
+            0.378,
+            0.032
+          ]
+        ],
+        "crop_height": 0.765,
+        "read_crops": [
+          {
+            "name": "选择题",
+            "box": [
+              0.035,
+              0.245,
+              0.48,
+              0.338
+            ],
+            "scale": 2
+          },
+          {
+            "name": "全卷",
+            "box": "all",
+            "scale": 0.75
+          }
+        ],
+        "note": "智学网“查看原卷”页面截图（宽 1490 像素时页面随宽度缩放）；坐标为占图宽的比例 [x0, y0, x1, y1]：姓名/班级/座位号栏、准考证号栏、顶部二维码；crop_height 以下是页面外的成绩列表（含姓名、考号），裁掉。换模板后看 遮挡核对.pdf。"
+      }
+    }
+  },
+  "archive": {
+    "export": "档案导出"
+  }
+}

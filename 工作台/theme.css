@@ -1,0 +1,121 @@
+/* 课件主题页（design.md §1“课件主题”）：沿用 style.css 的令牌与分组卡片；只管这一页，不影响课件本身的样式。 */
+.icon-pink { background: linear-gradient(180deg, #ff6b8b, #ff2d55); }
+.app-icon svg .solid { fill: #fff; stroke: none; }
+
+.theme-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 8px 0 36px; }
+.theme-card { display: flex; flex-direction: column; gap: 10px; padding: 10px 10px 12px; border-radius: 16px; background: var(--card);
+  box-shadow: var(--shadow-card); color: inherit; text-decoration: none; transition: transform .16s var(--ease), box-shadow .16s var(--ease); }
+.theme-card:hover { transform: translateY(-2px); }
+.theme-card[aria-current="true"] { box-shadow: 0 0 0 2.5px var(--blue), var(--shadow-card); }
+.theme-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.theme-card-text { display: flex; flex-direction: column; gap: 1px; padding: 0 4px; }
+.theme-card-name { font-size: 1rem; font-weight: 600; }
+.theme-card[aria-current="true"] .theme-card-name { color: var(--blue); }
+.theme-card-meta { font-size: .8125rem; color: var(--label-2); }
+
+/* 缩略图：用主题自己的令牌画一张迷你课件页 */
+.theme-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px;
+  background: var(--t-wall, none) center / cover no-repeat, var(--t-page, var(--t-bg)); background-color: var(--t-bg);
+  box-shadow: inset 0 0 0 var(--hair) var(--separator); }
+.theme-thumb-bar { position: absolute; inset: 0 0 auto; height: 14%; display: flex; align-items: center; gap: 4%; padding: 0 6%;
+  background: var(--t-header, var(--t-card)); box-shadow: 0 var(--hair) 0 var(--t-border); }
+.theme-thumb-dot { width: 7%; height: 36%; border-radius: 3px; background: var(--t-border); }
+.theme-thumb-dot:first-child { width: 16%; background: var(--t-accent); opacity: .75; }
+.theme-thumb-card { position: absolute; left: 9%; right: 9%; top: 24%; bottom: 11%; display: flex; flex-direction: column; gap: 9%; padding: 8% 8%;
+  background: var(--t-card); border: var(--t-border-w, 1px) solid var(--t-border); border-radius: min(8px, calc(var(--t-radius, 16px) / 2));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
+.theme-thumb-title { width: 58%; height: 9%; border-radius: 99px; background: var(--t-title); }
+.theme-thumb-text { width: 82%; height: 6%; border-radius: 99px; background: var(--t-muted); opacity: .55; }
+.theme-thumb-text.short { width: 64%; }
+.theme-thumb-btn { width: 32%; height: 15%; margin-top: auto; border-radius: 4px; background: var(--t-btn); }
+.theme-thumb-sticker { position: absolute; right: 5%; bottom: 6%; width: 26%; max-height: 52%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .18)); }
+
+/* 所选主题 */
+.theme-detail-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
+.theme-detail-title h2 { margin: 0; font-size: 1.625rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.theme-detail-meta { margin: 4px 0 0; font-size: .875rem; color: var(--label-2); }
+.theme-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.theme-summary { margin: 10px 0 16px; font-size: .9375rem; color: var(--label-2); max-width: 70ch; }
+.theme-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; background: var(--card); box-shadow: var(--shadow-card); }
+.theme-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.theme-section { margin-top: 30px; }
+.theme-section .section-header { margin-top: 0; }
+
+.theme-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px 16px; padding: 16px 18px; }
+.theme-swatch { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.theme-swatch-chip { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; box-shadow: inset 0 0 0 var(--hair) var(--separator), 0 0 0 var(--hair) var(--separator); }
+.theme-swatch-text { display: flex; flex-direction: column; min-width: 0; }
+.theme-swatch-name { font-size: .875rem; font-weight: 600; }
+.theme-swatch-value { font-size: .75rem; color: var(--label-2); font-family: ui-monospace, "SF Mono", Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.theme-subhead { margin: 14px 18px 6px; font-size: .8125rem; color: var(--label-2); }
+.theme-notes { margin-top: 8px; }
+.theme-notes > li { display: flex; flex-direction: column; gap: 2px; padding: 11px 18px; font-size: .875rem; }
+.theme-notes > li + li::before { left: 18px; }
+.theme-note-token { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .8125rem; }
+.theme-note-why { color: var(--label-2); font-size: .8125rem; }
+.theme-note.is-warning { color: var(--orange); }
+
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 16px; padding: 16px 18px 18px; }
+.asset-tile { display: flex; flex-direction: column; gap: 8px; margin: 0; min-width: 0; }
+.asset-tile.wide { grid-column: span 2; }
+.asset-img { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 12px;
+  background: repeating-conic-gradient(rgba(118, 118, 128, .08) 0 25%, transparent 0 50%) 0 0 / 16px 16px, var(--bg); }
+.asset-tile.wide .asset-img { aspect-ratio: 2 / 1; }
+.asset-img img { max-width: 90%; max-height: 90%; object-fit: contain; }
+.asset-tile.wide .asset-img img { max-width: 100%; max-height: 100%; }
+.asset-tile.is-missing .asset-img { background: none; border: 1.5px dashed var(--separator); }
+.asset-missing-text { padding: 10px; font-size: .75rem; color: var(--label-3); text-align: center; word-break: break-all; }
+.asset-caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; }
+.asset-name { font-size: .875rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-meta { grid-column: 1; font-size: .75rem; color: var(--label-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-download { grid-column: 2; grid-row: 1 / span 2; }
+.theme-foot { display: flex; flex-direction: column; gap: 2px; margin: 8px 18px 0; font-size: .8125rem; color: var(--label-2); }
+.theme-rights { color: var(--label-3); }
+
+.theme-prompts { overflow: visible; }
+.theme-prompts-summary { cursor: pointer; padding: 14px 18px; font-size: .9375rem; font-weight: 600; color: var(--blue); list-style: none; border-radius: 14px; }
+.theme-prompts-summary::-webkit-details-marker { display: none; }
+.theme-prompts-summary::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 10px 2px 2px; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); transition: transform .16s var(--ease); }
+.theme-prompts[open] .theme-prompts-summary::before { transform: rotate(45deg); }
+.prompt-body { padding: 0 18px 18px; font-size: .9375rem; line-height: 1.65; }
+.prompt-body h3 { margin: 22px 0 8px; font-size: 1.0625rem; }
+.prompt-body h4 { margin: 16px 0 6px; font-size: .9375rem; }
+.prompt-body p, .prompt-body ul { margin: 6px 0; }
+.prompt-body pre { position: relative; margin: 8px 0 12px; padding: 12px 70px 12px 14px; border-radius: 10px; background: var(--fill); white-space: pre-wrap; word-break: break-word;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: .875rem; line-height: 1.7; }
+.prompt-body pre code { font: inherit; white-space: inherit; }
+.prompt-copy { position: absolute; top: 8px; right: 8px; }
+
+.theme-sources > li { display: flex; flex-direction: column; gap: 2px; padding: 12px 18px; }
+.theme-sources > li + li::before { left: 18px; }
+.theme-source-title { font-size: .9375rem; font-weight: 500; color: var(--label); text-decoration: none; }
+a.theme-source-title { color: var(--blue); }
+a.theme-source-title:hover { text-decoration: underline; }
+.theme-source-path { font-size: .75rem; color: var(--label-2); word-break: break-all; }
+
+/* 页型：左边是用这套主题自己的颜色画的页首胶囊，中间写用途，右边是出场角色的小头像与“看示例” */
+.theme-pages > li { display: grid; grid-template-columns: 236px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 10px 18px; }
+.theme-pages > li + li::before { left: 18px; }
+.theme-page-demo { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 var(--hair) var(--separator); }
+.theme-page-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 11px; border: 1.5px solid; border-radius: 999px; font-size: .8125rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.theme-page-flavor { font-weight: 600; }
+.theme-page-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.theme-page-name { font-size: .9375rem; font-weight: 600; }
+.theme-page-use { font-size: .8125rem; color: var(--label-2); }
+.theme-page-cast { display: flex; gap: 4px; }
+.theme-page-cast img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; background: var(--bg); }
+
+@media (max-width: 1100px) { .theme-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .theme-pages > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .theme-page-demo { grid-column: 1 / -1; }
+  .theme-page-cast { display: none; }
+}
+@media (max-width: 700px) {
+  .theme-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .asset-tile.wide { grid-column: 1 / -1; }
+  .theme-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .theme-stage { aspect-ratio: 3 / 4; }
+}
+@media (prefers-reduced-motion: reduce) { .theme-card, .theme-prompts-summary::before { transition: none; } }

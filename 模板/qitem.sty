@@ -1,0 +1,11 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{qitem}[2026/09/26 qbank source format]
+\RequirePackage{graphicx}
+\newcounter{qitem}
+\newenvironment{qitem}[1][]{\par\medskip\refstepcounter{qitem}\noindent\textbf{\theqitem.}\ }{\par\medskip}
+\newcommand{\options}[4]{\par\noindent #1\quad #2\quad #3\quad #4\par}
+\newcommand{\answer}[1]{\par\noindent\textbf{【答案】}#1\par}
+\newcommand{\solution}[1]{\par\noindent\textbf{【解析】}#1\par}
+\newcommand{\subq}[2]{\par\noindent #1\ #2\par}
+\newcommand{\qfig}[1]{\par\includegraphics[height=2.6cm]{#1}\par}
+\providecommand{\blank}{\underline{\hspace{1.6cm}}}

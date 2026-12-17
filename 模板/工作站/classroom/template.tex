@@ -1,0 +1,20 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor,fancyhdr}
+\definecolor{accent}{HTML}{2E6BFF}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{accent}\VAR{ kind }}\rhead{姓名：\rule{3cm}{0.4pt}}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\begin{document}
+{\centering\LARGE\bfseries \VAR{ title }\par}
+\vspace{0.4em}\hrule\vspace{0.7em}
+\begin{enumerate}[leftmargin=2.2em,label=\textcolor{accent}{\bfseries\arabic*.}]
+\BLOCK{ for question in questions }
+\item \VAR{ question.stem }
+\BLOCK{ if show_answers }
+\par\smallskip\textcolor{accent}{\bfseries 答案与解析}\quad \VAR{ question.answer }\par \VAR{ question.solution }
+\BLOCK{ else }
+\vspace{\VAR{ question.answer_space }\baselineskip}
+\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{enumerate}
+\end{document}

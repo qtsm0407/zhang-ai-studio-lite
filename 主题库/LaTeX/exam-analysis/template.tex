@@ -1,0 +1,48 @@
+% LaTeX 主题「讲义」（主题库/LaTeX/handout）。qb bank tex --template handout 替换 __…__ 占位符（qbank/latex_theme.py）。
+% 版式：A4 单栏，深色标题条；每题前一枚深色小方块写“例 N”；学生版留足书写空间、一道题不跨页；
+% 教师版每题后是【答案】，【解析】另起一段、整段缩进，便于讲评时对照。
+\documentclass[UTF8,a4paper,zihao=5]{ctexart}
+\xeCJKsetup{CJKmath=true}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm,headheight=15pt,headsep=6mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,color,fancyhdr,needspace}
+\graphicspath{__GRAPHICS_PATH__}
+
+\def\qmode{__MODE__}\def\qstudentmode{student}
+\newif\ifqstudent \ifx\qmode\qstudentmode \qstudenttrue \fi
+\def\qedition{__EDITION__}
+\def\qsubtitle{__SUBTITLE__}
+\definecolor{qbink}{gray}{0.16}
+\definecolor{qbkey}{rgb}{0.07,0.25,0.55}
+\definecolor{qbgray}{gray}{0.42}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\linespread{1.35}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\songti\small __TITLE__\ifx\qedition\empty\else（\qedition）\fi}
+\fancyfoot[C]{\songti\small 第 \thepage 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{qbfirst}{\fancyhf{}\fancyfoot[C]{\songti\small 第 \thepage 页}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\qlabel}[1]{{\setlength{\fboxsep}{2.5pt}\colorbox{qbink}{\color{white}\heiti\bfseries\ #1\ }}}
+\newcommand{\qsection}[2]{\par\addvspace{1em}\noindent{\heiti\bfseries\large #1}\par\nopagebreak\addvspace{0.4em}}
+\newenvironment{question}[1]{\par\addvspace{1.1em}\needspace{4\baselineskip}\noindent\ifqstudent\setlength{\parskip}{0.3em}\fi\qlabel{例 #1}\ \ }{\par}
+% 同类题与原题同层，沿用讲义正文样式且允许跨页
+\newenvironment{simquestion}[1]{\par\addvspace{0.6em}\noindent{\heiti\bfseries 同类题 #1}\quad\ignorespaces}{\par}
+\newcommand{\qsource}[1]{\par\hfill{\footnotesize\color{qbgray}（#1）}}
+\newcommand{\qspace}[1]{\par\vspace{#1}}
+\newcommand{\qanswer}[1]{\par\noindent{\color{qbkey}\textbf{【答案】}#1}}
+\newcommand{\qsolution}[1]{\par\noindent{\color{qbkey}\textbf{【解析】}}\par\nopagebreak
+  \begin{list}{}{\setlength{\leftmargin}{2em}\setlength{\rightmargin}{0pt}\setlength{\topsep}{0.2em}\setlength{\parsep}{0.3em}\setlength{\itemsep}{0pt}}\item[]#1\end{list}}
+
+\begin{document}
+\thispagestyle{qbfirst}
+\noindent\colorbox{qbink}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{\color{white}\zihao{-2}\heiti\bfseries\ __TITLE__\ifx\qedition\empty\else（\qedition）\fi}}\par
+\vspace{0.4em}
+\noindent\ifx\qsubtitle\empty\else{\songti\color{qbgray}__SUBTITLE__}\fi\hfill{\songti 班级\ \underline{\hspace{2.4cm}}\quad 姓名\ \underline{\hspace{2.4cm}}}\par
+\vspace{0.3em}
+
+__BODY__
+
+\end{document}

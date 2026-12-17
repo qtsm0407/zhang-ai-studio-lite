@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>登录 · 教学工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="工作台/login.css">
+  <script src="工作台/login.js" defer></script>
+</head>
+<body>
+  <main class="login-card" aria-labelledby="login-title">
+    <span class="brand-mark" aria-hidden="true">教</span>
+    <h1 id="login-title">教学工作台</h1>
+    <p class="lead">登录后访问你的教学资料</p>
+    <form id="login-form" action="./api/login" method="post">
+      <div class="field">
+        <label for="username">用户名</label>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" id="password-toggle" aria-label="显示密码" aria-controls="password" aria-pressed="false">显示</button>
+        </div>
+      </div>
+      <p id="login-status" class="status" role="status" aria-live="polite"></p>
+      <button type="submit" id="login-submit" class="primary">登录</button>
+    </form>
+    <noscript><p class="status error">请启用 JavaScript 后登录。</p></noscript>
+  </main>
+</body>
+</html>

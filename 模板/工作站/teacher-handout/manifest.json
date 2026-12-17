@@ -1,0 +1,8 @@
+{
+  "slug": "teacher-handout",
+  "name": "教师讲义",
+  "version": "1.0.0",
+  "entry": "template.tex",
+  "description": "题目、答案与讲解一体的课堂讲义",
+  "defaults": {"accent": "0C8276"}
+}

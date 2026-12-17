@@ -1,0 +1,21 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=1.85cm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,tcolorbox,fancyhdr}
+\definecolor{accent}{HTML}{0C8276}\definecolor{soft}{HTML}{EEF9F7}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{accent}教学备课讲义}\rhead{\VAR{ generated_at }}\cfoot{\thepage}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\centering\LARGE\bfseries \VAR{ title }\par}\vspace{0.7em}
+\BLOCK{ for question in questions }
+\section*{\textcolor{accent}{例 \VAR{ loop.index }}\quad \small \VAR{ question.code }}
+\VAR{ question.stem }
+\BLOCK{ if show_answers }
+\begin{tcolorbox}[colback=soft,colframe=accent!45,title=讲解提示]
+\textbf{答案}\quad \VAR{ question.answer }\par\medskip
+\textbf{解析}\quad \VAR{ question.solution }
+\end{tcolorbox}
+\BLOCK{ else }
+\vspace{\VAR{ question.answer_space }\baselineskip}\hrule
+\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{document}

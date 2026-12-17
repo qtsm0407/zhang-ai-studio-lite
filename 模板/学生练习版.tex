@@ -1,0 +1,67 @@
+\documentclass[UTF8,a4paper,zihao=5]{ctexart}
+\xeCJKsetup{CJKmath=true}
+\usepackage[left=1.5cm,right=1.5cm,top=1.6cm,bottom=1.6cm,headheight=14pt,headsep=6mm,footskip=8mm]{geometry}
+\usepackage{amsmath,amssymb,array,booktabs,enumitem,fancyhdr,titlesec,tabularx,graphicx}
+\graphicspath{__GRAPHICS_PATH__}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\songti\small __GRADE__ · __EXAM_NAME__ 试卷分析（同类题独立训练）}
+\fancyhead[R]{\songti\small 姓名：__NAME__ \quad 班级：__CLASS__}
+\fancyfoot[C]{\songti\small ---~第 \thepage 页，共 2 页~---}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyfoot[C]{\songti\small ---~第 1 页，共 2 页~---}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.08em}
+\linespread{1.15}
+
+\titleformat{\section}{\large\heiti\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{0.25em}{0.14em}
+\newcommand{\qspace}[1]{\vspace{#1}}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\begin{center}
+  {\Large\heiti\bfseries __EXAM_NAME__ 试卷分析}\\[0.3em]
+  {\normalsize\songti 考生姓名：\textbf{__NAME__} \qquad 班级：\textbf{__CLASS__} \qquad 卷面得分：\textbf{__SCORE__ 分}}
+\end{center}
+
+\vspace{-0.25em}
+\hrule height 0.6pt
+\vspace{0.25em}
+
+\section{一、学习改进建议}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} c X}
+\toprule
+\textbf{考查知识点} & \textbf{对应原卷} & \textbf{如何改进} \\
+\midrule
+__DIAGNOSTIC_ROWS__
+\midrule
+\multicolumn{3}{l}{\footnotesize\kaishu 说明：__DIAGNOSTIC_NOTE__} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{二、__EXAM_NAME__ 重点失分题清单（原卷对照）}
+
+__EXAM_PROBLEMS__
+
+\vfill
+\newpage
+
+\section{三、同类题独立重做训练}
+
+__PRACTICE_PROBLEMS__
+
+\vfill
+\end{document}

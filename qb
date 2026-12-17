@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""qb — 题库与试卷分析的唯一命令行入口。用法：python3 qb <组> <命令> [参数] [--json]；python3 qb --help。"""
+import os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qbank.cli import main
+
+if __name__ == '__main__':
+    sys.exit(main())

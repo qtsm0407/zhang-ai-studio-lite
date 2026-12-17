@@ -1,0 +1,1188 @@
+[
+  {
+    "name": "集合与逻辑用语",
+    "topics": [
+      {
+        "name": "集合的概念与运算",
+        "knowledge_points": [
+          {
+            "name": "元素与集合、集合与集合的关系",
+            "exam_frequency": 3,
+            "aliases": [
+              "集合的概念与表示",
+              "集合的基本关系"
+            ]
+          },
+          {
+            "name": "集合的基本运算",
+            "exam_frequency": 4
+          },
+          {
+            "name": "容斥原理的应用",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "常用逻辑用语",
+        "knowledge_points": [
+          {
+            "name": "充分条件与必要条件",
+            "exam_frequency": 4
+          },
+          {
+            "name": "全称量词与存在量词",
+            "exam_frequency": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "不等式",
+    "topics": [
+      {
+        "name": "不等关系与不等式",
+        "knowledge_points": [
+          {
+            "name": "利用不等式的性质判断不等式是否成立",
+            "exam_frequency": 1
+          },
+          {
+            "name": "利用不等式的性质求最值或取值范围",
+            "exam_frequency": 1
+          }
+        ]
+      },
+      {
+        "name": "基本不等式及其应用",
+        "knowledge_points": [
+          {
+            "name": "配凑法的应用",
+            "exam_frequency": 1
+          },
+          {
+            "name": "“1”的代换",
+            "exam_frequency": 1
+          },
+          {
+            "name": "换元法及消元法的应用",
+            "exam_frequency": 1
+          },
+          {
+            "name": "利用重要不等式链求最值",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "二次函数与一元二次方程、不等式",
+        "knowledge_points": [
+          {
+            "name": "二次函数与一元二次方程、不等式",
+            "exam_frequency": 3,
+            "aliases": [
+              "一元二次不等式"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "函数",
+    "topics": [
+      {
+        "name": "函数及其表示",
+        "knowledge_points": [
+          {
+            "name": "求函数的定义域、解析式及值域",
+            "exam_frequency": 1,
+            "aliases": [
+              "函数的定义域与值域"
+            ]
+          },
+          {
+            "name": "函数求值",
+            "exam_frequency": 3
+          },
+          {
+            "name": "分段函数求参",
+            "exam_frequency": 3,
+            "aliases": [
+              "分段函数"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "函数的基本性质",
+        "knowledge_points": [
+          {
+            "name": "函数的单调性与最值",
+            "exam_frequency": 4,
+            "aliases": [
+              "函数的单调性"
+            ]
+          },
+          {
+            "name": "函数的奇偶性及其应用",
+            "exam_frequency": 5,
+            "aliases": [
+              "函数的奇偶性"
+            ]
+          },
+          {
+            "name": "函数图象的对称性、与周期有关的结论的应用",
+            "exam_frequency": 4,
+            "aliases": [
+              "函数的周期性"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "幂函数、指数函数、对数函数的图象与性质",
+        "knowledge_points": [
+          {
+            "name": "幂运算、指数运算与对数运算",
+            "exam_frequency": 4
+          },
+          {
+            "name": "幂函数图象与性质的综合应用",
+            "exam_frequency": 3,
+            "aliases": [
+              "幂函数"
+            ]
+          },
+          {
+            "name": "指数函数图象与性质的综合应用",
+            "exam_frequency": 4,
+            "aliases": [
+              "指数函数"
+            ]
+          },
+          {
+            "name": "对数函数图象与性质的综合应用",
+            "exam_frequency": 4,
+            "aliases": [
+              "对数函数"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "函数的图象",
+        "knowledge_points": [
+          {
+            "name": "函数图象的识别",
+            "exam_frequency": 1
+          },
+          {
+            "name": "图象的定性分析",
+            "exam_frequency": 3
+          },
+          {
+            "name": "函数图象的应用",
+            "exam_frequency": 1
+          }
+        ]
+      },
+      {
+        "name": "函数与方程",
+        "knowledge_points": [
+          {
+            "name": "函数的零点与方程的解",
+            "exam_frequency": 1,
+            "aliases": [
+              "零点问题"
+            ]
+          },
+          {
+            "name": "已知零点情况或根据函数图象的对称性求范围",
+            "exam_frequency": 3
+          },
+          {
+            "name": "嵌套函数的零点问题",
+            "exam_frequency": 1
+          }
+        ]
+      },
+      {
+        "name": "函数模型及其应用",
+        "knowledge_points": [
+          {
+            "name": "图表类问题或已知函数模型解决实际问题",
+            "exam_frequency": 1,
+            "aliases": [
+              "函数模型与应用"
+            ]
+          },
+          {
+            "name": "选择或构造函数模型解决实际问题",
+            "exam_frequency": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "导数",
+    "topics": [
+      {
+        "name": "导数的概念及运算",
+        "knowledge_points": [
+          {
+            "name": "导数的概念及简单计算",
+            "exam_frequency": 3,
+            "aliases": [
+              "导数的概念",
+              "导数的运算"
+            ]
+          },
+          {
+            "name": "导数运算法则与复合函数求导",
+            "exam_frequency": 4
+          },
+          {
+            "name": "导函数与原函数图象的关系",
+            "exam_frequency": 3
+          }
+        ]
+      },
+      {
+        "name": "切线问题",
+        "knowledge_points": [
+          {
+            "name": "求曲线的切线方程",
+            "exam_frequency": 4
+          },
+          {
+            "name": "过定点作曲线的切线",
+            "exam_frequency": 3
+          },
+          {
+            "name": "公切线问题",
+            "exam_frequency": 1
+          },
+          {
+            "name": "切线条数与切点个数",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "单调性问题",
+        "knowledge_points": [
+          {
+            "name": "研究函数的单调性",
+            "exam_frequency": 4,
+            "aliases": [
+              "导数与函数的单调性"
+            ]
+          },
+          {
+            "name": "利用函数的单调性比大小或解不等式",
+            "exam_frequency": 2
+          },
+          {
+            "name": "导函数图象与原函数单调性的关系",
+            "exam_frequency": 3
+          }
+        ]
+      },
+      {
+        "name": "极值与最值问题",
+        "knowledge_points": [
+          {
+            "name": "研究函数的极值",
+            "exam_frequency": 4
+          },
+          {
+            "name": "研究函数在区间上的最值",
+            "exam_frequency": 4
+          },
+          {
+            "name": "极值点个数与分布",
+            "exam_frequency": 3
+          }
+        ]
+      },
+      {
+        "name": "零点问题",
+        "aliases": [
+          "利用导数研究函数的零点"
+        ],
+        "knowledge_points": [
+          {
+            "name": "零点的存在性",
+            "exam_frequency": 3
+          },
+          {
+            "name": "零点的个数与分布",
+            "exam_frequency": 3
+          },
+          {
+            "name": "双零点问题",
+            "exam_frequency": 3
+          }
+        ]
+      },
+      {
+        "name": "参数问题",
+        "knowledge_points": [
+          {
+            "name": "已知切线或斜率情况求参数",
+            "exam_frequency": 3,
+            "aliases": [
+              "已知切线(斜率)情况求参数"
+            ]
+          },
+          {
+            "name": "已知单调性求参数范围",
+            "exam_frequency": 4
+          },
+          {
+            "name": "根据极值、最值求参",
+            "exam_frequency": 4
+          },
+          {
+            "name": "已知零点情况求参数范围",
+            "exam_frequency": 3,
+            "aliases": [
+              "已知零点情况求参数(范围)"
+            ]
+          },
+          {
+            "name": "单变量不等式恒成立求参数",
+            "exam_frequency": 4
+          },
+          {
+            "name": "双变量不等式恒成立求参数",
+            "exam_frequency": 4
+          },
+          {
+            "name": "不等式能成立求参数",
+            "exam_frequency": 4
+          },
+          {
+            "name": "最优参数与最佳常数",
+            "exam_frequency": 4
+          }
+        ]
+      },
+      {
+        "name": "导数与不等式",
+        "knowledge_points": [
+          {
+            "name": "利用导数证明单变量不等式",
+            "exam_frequency": 4
+          },
+          {
+            "name": "利用导数证明双变量不等式",
+            "exam_frequency": 4
+          },
+          {
+            "name": "利用导数比较大小",
+            "exam_frequency": 3
+          },
+          {
+            "name": "含等号条件的不等式证明",
+            "exam_frequency": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三角函数",
+    "topics": [
+      {
+        "name": "三角函数的概念、同角三角函数的基本关系和诱导公式",
+        "knowledge_points": [
+          {
+            "name": "三角函数的概念",
+            "exam_frequency": 2
+          },
+          {
+            "name": "求弧长或扇形面积",
+            "exam_frequency": 2
+          },
+          {
+            "name": "同角三角函数的基本关系和诱导公式",
+            "exam_frequency": 4,
+            "aliases": [
+              "同角三角函数关系",
+              "诱导公式"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "三角恒等变换",
+        "knowledge_points": [
+          {
+            "name": "两角和与差的正弦、余弦公式",
+            "exam_frequency": 4,
+            "aliases": [
+              "两角和与差的公式"
+            ]
+          },
+          {
+            "name": "两角和与差的正切公式",
+            "exam_frequency": 4
+          },
+          {
+            "name": "二倍角和半角的正弦、余弦、正切公式",
+            "exam_frequency": 4,
+            "aliases": [
+              "二倍角公式"
+            ]
+          },
+          {
+            "name": "三角恒等变换的综合应用",
+            "exam_frequency": 4,
+            "aliases": [
+              "辅助角公式"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "三角函数的图象与性质",
+        "knowledge_points": [
+          {
+            "name": "已知函数判断其性质",
+            "exam_frequency": 4,
+            "aliases": [
+              "三角函数的性质"
+            ]
+          },
+          {
+            "name": "三角函数图象的变换",
+            "exam_frequency": 1,
+            "aliases": [
+              "正弦型函数图像"
+            ]
+          },
+          {
+            "name": "根据图象或已知性质求解析式",
+            "exam_frequency": 4
+          }
+        ]
+      },
+      {
+        "name": "解三角形",
+        "knowledge_points": [
+          {
+            "name": "正、余弦定理的简单应用",
+            "exam_frequency": 4
+          },
+          {
+            "name": "判断三角形的形状",
+            "exam_frequency": 1
+          },
+          {
+            "name": "与三角形的面积或周长有关的问题",
+            "exam_frequency": 4
+          },
+          {
+            "name": "与中线、角平分线等有关的问题",
+            "exam_frequency": 2
+          },
+          {
+            "name": "利用正、余弦定理求解多边形问题",
+            "exam_frequency": 1
+          },
+          {
+            "name": "解三角形的实际应用",
+            "exam_frequency": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "平面向量",
+    "topics": [
+      {
+        "name": "平面向量的概念及线性运算、平面向量基本定理及坐标表示",
+        "knowledge_points": [
+          {
+            "name": "平面向量的有关概念及坐标表示",
+            "exam_frequency": 4,
+            "aliases": [
+              "平面向量的坐标运算"
+            ]
+          },
+          {
+            "name": "平面向量的线性运算及平面向量基本定理",
+            "exam_frequency": 4,
+            "aliases": [
+              "平面向量的线性运算",
+              "平面向量基本定理"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "平面向量的数量积及其应用",
+        "knowledge_points": [
+          {
+            "name": "平面向量数量积的简单考查",
+            "exam_frequency": 4,
+            "aliases": [
+              "平面向量的数量积"
+            ]
+          },
+          {
+            "name": "投影向量及其应用",
+            "exam_frequency": 1
+          },
+          {
+            "name": "平面向量在平面几何中的应用",
+            "exam_frequency": 4,
+            "aliases": [
+              "向量的综合应用"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "复数",
+    "topics": [
+      {
+        "name": "复数",
+        "knowledge_points": [
+          {
+            "name": "单独考查复数的四则运算",
+            "exam_frequency": 4,
+            "aliases": [
+              "复数的四则运算"
+            ]
+          },
+          {
+            "name": "复数的概念与四则运算综合考查",
+            "exam_frequency": 4,
+            "aliases": [
+              "复数的概念"
+            ]
+          },
+          {
+            "name": "复数的几何意义与四则运算综合考查",
+            "exam_frequency": 4,
+            "aliases": [
+              "复数的几何意义"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "数列",
+    "topics": [
+      {
+        "name": "数列的概念与简单表示法",
+        "knowledge_points": [
+          {
+            "name": "数列的通项公式的简单求解",
+            "exam_frequency": 3,
+            "aliases": [
+              "数列的概念",
+              "数列的通项公式"
+            ]
+          },
+          {
+            "name": "数列的单调性及其应用",
+            "exam_frequency": 2
+          },
+          {
+            "name": "利用数列的周期性求值",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "等差数列",
+        "knowledge_points": [
+          {
+            "name": "等差数列基本量的计算",
+            "exam_frequency": 5,
+            "aliases": [
+              "等差数列"
+            ]
+          },
+          {
+            "name": "等差数列的判定与证明",
+            "exam_frequency": 2
+          },
+          {
+            "name": "等差数列的性质及应用",
+            "exam_frequency": 4
+          }
+        ]
+      },
+      {
+        "name": "等比数列",
+        "knowledge_points": [
+          {
+            "name": "等比数列基本量的计算",
+            "exam_frequency": 4,
+            "aliases": [
+              "等比数列"
+            ]
+          },
+          {
+            "name": "等比数列的判定与证明",
+            "exam_frequency": 2
+          },
+          {
+            "name": "等比数列的性质及应用",
+            "exam_frequency": 4
+          }
+        ]
+      },
+      {
+        "name": "数列的通项与求和",
+        "knowledge_points": [
+          {
+            "name": "由递推关系求通项公式",
+            "exam_frequency": 2,
+            "aliases": [
+              "数列的递推关系"
+            ]
+          },
+          {
+            "name": "分组求和、并项求和与倒序相加法求和",
+            "exam_frequency": 4
+          },
+          {
+            "name": "错位相减法求和",
+            "exam_frequency": 3,
+            "aliases": [
+              "错位相减法"
+            ]
+          },
+          {
+            "name": "裂项相消法求和",
+            "exam_frequency": 2,
+            "aliases": [
+              "裂项相消法"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "数列的综合应用",
+        "knowledge_points": [
+          {
+            "name": "等差、等比数列的综合",
+            "exam_frequency": 3,
+            "aliases": [
+              "等差等比数列综合",
+              "数列综合应用"
+            ]
+          },
+          {
+            "name": "数列与其他知识交汇",
+            "exam_frequency": 4
+          },
+          {
+            "name": "子数列问题",
+            "exam_frequency": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "立体几何",
+    "topics": [
+      {
+        "name": "空间几何体的结构特征、表面积与体积",
+        "knowledge_points": [
+          {
+            "name": "求几何体的表面积与体积",
+            "exam_frequency": 4,
+            "aliases": [
+              "空间几何体的表面积与体积"
+            ]
+          },
+          {
+            "name": "综合考查空间几何体的结构特征",
+            "exam_frequency": 2,
+            "aliases": [
+              "空间几何体的结构",
+              "三视图与直观图"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "空间点、直线、平面之间的位置关系",
+        "knowledge_points": [
+          {
+            "name": "空间线面位置关系的简单判断",
+            "exam_frequency": 2,
+            "aliases": [
+              "空间中点线面的位置关系"
+            ]
+          },
+          {
+            "name": "判断线与线的位置关系",
+            "exam_frequency": 2
+          },
+          {
+            "name": "共点、共线、共面问题",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "直线、平面平行的判定与性质",
+        "knowledge_points": [
+          {
+            "name": "由线线平行证线面平行",
+            "exam_frequency": 4,
+            "aliases": [
+              "空间中的平行"
+            ]
+          },
+          {
+            "name": "证面面平行",
+            "exam_frequency": 2
+          },
+          {
+            "name": "线面平行、面面平行的性质定理的应用",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "直线、平面垂直的判定与性质",
+        "knowledge_points": [
+          {
+            "name": "证线线垂直及线面垂直",
+            "exam_frequency": 4,
+            "aliases": [
+              "空间中的垂直"
+            ]
+          },
+          {
+            "name": "证面面垂直",
+            "exam_frequency": 4
+          },
+          {
+            "name": "已知面面垂直",
+            "exam_frequency": 2
+          },
+          {
+            "name": "利用几何法求解空间角与距离",
+            "exam_frequency": 4
+          }
+        ]
+      },
+      {
+        "name": "空间角与距离、空间向量及其应用",
+        "knowledge_points": [
+          {
+            "name": "利用空间向量研究直线、平面的位置关系",
+            "exam_frequency": 2,
+            "aliases": [
+              "空间向量及其运算"
+            ]
+          },
+          {
+            "name": "利用空间向量求空间角",
+            "exam_frequency": 4,
+            "aliases": [
+              "空间角"
+            ]
+          },
+          {
+            "name": "利用空间向量求空间距离",
+            "exam_frequency": 2,
+            "aliases": [
+              "空间距离"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "解析几何",
+    "topics": [
+      {
+        "name": "直线方程与两直线的位置关系",
+        "knowledge_points": [
+          {
+            "name": "直线的倾斜角与斜率",
+            "exam_frequency": 1
+          },
+          {
+            "name": "求直线方程",
+            "exam_frequency": 3,
+            "aliases": [
+              "直线的方程"
+            ]
+          },
+          {
+            "name": "两直线的位置关系与距离问题",
+            "exam_frequency": 1,
+            "aliases": [
+              "两直线的位置关系"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "圆的方程、直线与圆及圆与圆的位置关系",
+        "knowledge_points": [
+          {
+            "name": "求圆的方程",
+            "exam_frequency": 3,
+            "aliases": [
+              "圆的方程"
+            ]
+          },
+          {
+            "name": "点与圆、直线与圆的位置关系",
+            "exam_frequency": 5,
+            "aliases": [
+              "直线与圆的位置关系"
+            ]
+          },
+          {
+            "name": "与圆的切线有关的问题",
+            "exam_frequency": 2
+          },
+          {
+            "name": "圆与圆的位置关系",
+            "exam_frequency": 1
+          },
+          {
+            "name": "与圆有关的最值问题",
+            "exam_frequency": 3
+          }
+        ]
+      },
+      {
+        "name": "椭圆及其性质",
+        "knowledge_points": [
+          {
+            "name": "椭圆的定义及简单几何性质的考查",
+            "exam_frequency": 5,
+            "aliases": [
+              "椭圆"
+            ]
+          },
+          {
+            "name": "求椭圆的离心率",
+            "exam_frequency": 3
+          },
+          {
+            "name": "与椭圆的焦点三角形有关的问题",
+            "exam_frequency": 2
+          },
+          {
+            "name": "与椭圆的几何性质有关的最值(范围)问题",
+            "exam_frequency": 2
+          },
+          {
+            "name": "直线与椭圆的位置关系",
+            "exam_frequency": 4
+          }
+        ]
+      },
+      {
+        "name": "双曲线及其性质",
+        "knowledge_points": [
+          {
+            "name": "双曲线的定义及简单几何性质的考查",
+            "exam_frequency": 5,
+            "aliases": [
+              "双曲线"
+            ]
+          },
+          {
+            "name": "求双曲线的离心率",
+            "exam_frequency": 3
+          },
+          {
+            "name": "与双曲线的焦点三角形有关的问题",
+            "exam_frequency": 4
+          },
+          {
+            "name": "与双曲线的几何性质有关的最值(范围)问题",
+            "exam_frequency": 2
+          },
+          {
+            "name": "直线与双曲线的位置关系",
+            "exam_frequency": 4
+          }
+        ]
+      },
+      {
+        "name": "抛物线及其性质",
+        "knowledge_points": [
+          {
+            "name": "抛物线的定义及几何性质的简单应用",
+            "exam_frequency": 4,
+            "aliases": [
+              "抛物线"
+            ]
+          },
+          {
+            "name": "与抛物线的焦点三角形有关的问题",
+            "exam_frequency": 2
+          },
+          {
+            "name": "切线问题",
+            "exam_frequency": 2
+          },
+          {
+            "name": "直线与抛物线的位置关系",
+            "exam_frequency": 4
+          }
+        ]
+      },
+      {
+        "name": "圆锥曲线的综合应用",
+        "knowledge_points": [
+          {
+            "name": "圆锥曲线与圆及圆锥曲线之间的交汇",
+            "exam_frequency": 4
+          },
+          {
+            "name": "圆锥曲线与其他知识交汇",
+            "exam_frequency": 4,
+            "aliases": [
+              "圆锥曲线综合"
+            ]
+          },
+          {
+            "name": "新曲线问题",
+            "exam_frequency": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "计数原理",
+    "topics": [
+      {
+        "name": "基本计数原理、排列与组合",
+        "knowledge_points": [
+          {
+            "name": "两个计数原理的简单应用",
+            "exam_frequency": 3,
+            "aliases": [
+              "分类加法计数原理",
+              "分步乘法计数原理"
+            ]
+          },
+          {
+            "name": "排列问题",
+            "exam_frequency": 3
+          },
+          {
+            "name": "组合问题",
+            "exam_frequency": 3
+          }
+        ]
+      },
+      {
+        "name": "二项式定理",
+        "knowledge_points": [
+          {
+            "name": "求(a+b)^n 中的特定项",
+            "exam_frequency": 4,
+            "aliases": [
+              "二项式定理"
+            ]
+          },
+          {
+            "name": "求(a+b+c)^n 或(a+b)^n(c+d)^m 中的特定项",
+            "exam_frequency": 2
+          },
+          {
+            "name": "与系数和有关的问题及最值问题",
+            "exam_frequency": 2,
+            "aliases": [
+              "二项式系数的性质"
+            ]
+          },
+          {
+            "name": "二项式定理的综合应用",
+            "exam_frequency": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "概率与统计",
+    "topics": [
+      {
+        "name": "随机事件与概率",
+        "knowledge_points": [
+          {
+            "name": "事件的关系和运算",
+            "exam_frequency": 2,
+            "aliases": [
+              "随机事件与概率"
+            ]
+          },
+          {
+            "name": "古典概型",
+            "exam_frequency": 5,
+            "aliases": [
+              "古典概型"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "事件的相互独立性、条件概率与全概率公式",
+        "knowledge_points": [
+          {
+            "name": "判断事件的相互独立性及相互独立事件概率的计算",
+            "exam_frequency": 3,
+            "aliases": [
+              "相互独立事件"
+            ]
+          },
+          {
+            "name": "运用条件概率、全概率公式进行计算",
+            "exam_frequency": 2,
+            "aliases": [
+              "条件概率"
+            ]
+          },
+          {
+            "name": "条件概率、全概率公式的实际应用",
+            "exam_frequency": 3
+          }
+        ]
+      },
+      {
+        "name": "离散型随机变量及其分布列、期望与方差",
+        "knowledge_points": [
+          {
+            "name": "求离散型随机变量的均值与方差",
+            "exam_frequency": 4,
+            "aliases": [
+              "数学期望与方差"
+            ]
+          },
+          {
+            "name": "利用均值与方差进行决策",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "二项分布、超几何分布与正态分布",
+        "knowledge_points": [
+          {
+            "name": "二项分布",
+            "exam_frequency": 2,
+            "aliases": [
+              "二项分布"
+            ]
+          },
+          {
+            "name": "超几何分布",
+            "exam_frequency": 2
+          },
+          {
+            "name": "正态分布",
+            "exam_frequency": 2,
+            "aliases": [
+              "正态分布"
+            ]
+          },
+          {
+            "name": "二项分布与正态分布综合考查",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "随机抽样、用样本估计总体",
+        "knowledge_points": [
+          {
+            "name": "抽样方法",
+            "exam_frequency": 2,
+            "aliases": [
+              "抽样方法"
+            ]
+          },
+          {
+            "name": "样本的数字特征的简单考查及用样本估计总体",
+            "exam_frequency": 5,
+            "aliases": [
+              "统计图表与数字特征"
+            ]
+          },
+          {
+            "name": "条形图、折线图、扇形图、雷达图等的应用",
+            "exam_frequency": 2
+          },
+          {
+            "name": "频率分布直方图的应用",
+            "exam_frequency": 2
+          },
+          {
+            "name": "深度理解样本的数字特征",
+            "exam_frequency": 2
+          }
+        ]
+      },
+      {
+        "name": "变量间的相关关系与统计案例",
+        "knowledge_points": [
+          {
+            "name": "成对数据的统计相关性",
+            "exam_frequency": 3
+          },
+          {
+            "name": "回归模型及其应用",
+            "exam_frequency": 2,
+            "aliases": [
+              "回归分析"
+            ]
+          },
+          {
+            "name": "独立性检验",
+            "exam_frequency": 3,
+            "aliases": [
+              "独立性检验"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "概率与统计的综合应用",
+        "knowledge_points": [
+          {
+            "name": "概率与统计的综合小题",
+            "exam_frequency": 2
+          },
+          {
+            "name": "概率与统计的综合大题",
+            "exam_frequency": 3
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      "概率统计"
+    ]
+  }
+]

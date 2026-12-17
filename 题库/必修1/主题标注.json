@@ -1,0 +1,5 @@
+{
+  "schema": "qbank-topic-tags/v0.2",
+  "note": "分类 sidecar；by 记录标注来源，confirmed 仅表示教师确认，不是使用前提",
+  "items": {}
+}

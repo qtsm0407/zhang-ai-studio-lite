@@ -1,0 +1,204 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeClassroom}[2026/10/13 Static classroom themes]
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{etoolbox}
+\usetikzlibrary{calc,shapes.geometric}
+\def\ClassroomRequestedTheme{}
+\DeclareOptionBeamer{theme}{\def\ClassroomRequestedTheme{#1}}
+\ProcessOptionsBeamer
+\ifdefempty{\ClassroomRequestedTheme}{%
+  \IfFileExists{./classroom-config.tex}{\input{./classroom-config.tex}}{\input{classroom-bright.tex}}%
+}{\input{classroom-\ClassroomRequestedTheme.tex}}
+
+% 共用 160mm x 90mm 版式；每个独立源码包带自己的配色和角色映射。
+\setbeamercolor{normal text}{fg=ClassroomBody,bg=ClassroomPaper}
+\setbeamercolor{structure}{fg=ClassroomBlue}
+\setbeamercolor{alerted text}{fg=ClassroomRed}
+\setbeamerfont{normal text}{size=\fontsize{11}{16}\selectfont}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamertemplate{itemize item}{\color{ClassroomSky}\raisebox{.12ex}{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{enumerate item}{\color{ClassroomBlue}\bfseries\insertenumlabel.}
+\setbeamersize{text margin left=10mm,text margin right=27mm}
+\setlength{\parskip}{1.8mm}
+\setlength{\parindent}{0pt}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfpagemode=UseNone,pdfstartview=Fit}
+
+\newcommand{\ClassroomKind}{课堂}
+\newcommand{\ClassroomTitle}{}
+\newcommand{\ClassroomRole}{teacher}
+\newcommand{\ClassroomAccent}{ClassroomBlue}
+\newcommand{\ClassroomMode}{content}
+\newcommand{\ClassroomFigure}[2][]{%
+  \ifcsdef{ClassroomAsset#2}{%
+    \begingroup\edef\ClassroomImage{\csuse{ClassroomAsset#2}}%
+    \ifdefempty{\ClassroomImage}{}{\includegraphics[#1]{\ClassroomAssetPath/\ClassroomImage}}%
+    \endgroup
+  }{}%
+}
+
+% 装饰限于白板的四边；正文宽度 123mm，右侧 22mm 留给角色。
+% ponytail: 11 套主题共用一份版式，仅为现有主题增加边角特征。
+\newcommand{\ClassroomBorder}[2]{%
+  \def\ClassroomRadius{1.5mm}%
+  \ifdefstring{\ClassroomThemeID}{eggy}{\def\ClassroomRadius{4mm}}{}%
+  \ifdefstring{\ClassroomThemeID}{doubao}{\def\ClassroomRadius{4mm}}{}%
+  \fill[ClassroomCard,rounded corners=\ClassroomRadius] (5,#1) rectangle (155,#2);
+  \draw[ClassroomLine,line width=.4pt,rounded corners=\ClassroomRadius] (5,#1) rectangle (155,#2);
+  \ifdefstring{\ClassroomThemeID}{bright}{%
+    \draw[ClassroomBlue,line width=1.3pt] (8,#2) -- (46,#2);
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{night}{%
+    \draw[ClassroomSky,line width=.8pt] (8,#2) -- (46,#2);
+    \foreach \x in {143,147,151} \fill[ClassroomSky] (\x,{#2-1.8}) circle (.35mm);
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{eggy}{%
+    \draw[ClassroomDecor!65!ClassroomCard,dash pattern=on 1.1mm off .9mm,rounded corners=3mm,line width=.5pt]
+      (6.3,{#1+1.3}) rectangle (153.7,{#2-1.3});
+    \foreach \x/\c in {139/ClassroomRed,144/ClassroomBlue,149/ClassroomGreen}
+      \fill[\c!30!ClassroomCard] (\x,{#2-1.7}) circle (1.1mm);
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{honor}{%
+    \foreach \x/\d in {5/1,155/-1} {
+      \draw[ClassroomDecor,line width=1.2pt] (\x,{#1+6}) -- (\x,#1) -- ({\x+\d*8},#1);
+      \draw[ClassroomDecor,line width=1.2pt] (\x,{#2-6}) -- (\x,#2) -- ({\x+\d*8},#2);
+    }
+    \draw[ClassroomDecor,line width=.6pt] (141,{#2-1.6}) -- (145,{#2-3.4}) -- (149,{#2-1.6});
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{genshin}{%
+    \draw[ClassroomDecor,line width=.25pt] (6.5,{#1+1.5}) rectangle (153.5,{#2-1.5});
+    \foreach \x in {8,152} {
+      \draw[ClassroomDecor,line width=.65pt] (\x,{#2-5}) -- ({\x+1.5},{#2-3}) -- (\x,{#2-1}) -- ({\x-1.5},{#2-3}) -- cycle;
+    }
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{peaceelite}{%
+    \draw[ClassroomDecor,line width=1.4pt] (5,{#2-5}) -- (5,#2) -- (18,#2);
+    \draw[ClassroomDecor,line width=1.4pt] (142,#1) -- (155,#1) -- (155,{#1+5});
+    \foreach \y in {17,21,...,65} \draw[ClassroomLine,line width=.4pt] (6,\y) -- (7.2,\y);
+    \foreach \x in {139,142,...,151} \fill[ClassroomDecor!70!ClassroomCard] (\x,{#2-2}) rectangle +(1.7,.5);
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{identityv}{%
+    \draw[ClassroomDecor,line width=.35pt] (8,{#1+1.5}) -- (8,{#2-1.5});
+    \foreach \y in {18,28,...,68} {
+      \draw[ClassroomDecor,line width=.75pt] (5.4,\y) arc[start angle=200,end angle=-20,x radius=1.2mm,y radius=.7mm];
+    }
+    \draw[ClassroomDecor,line width=.5pt] (147,{#2-1}) -- (150,{#2-4}) -- (153,{#2-1});
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{naruto}{%
+    \filldraw[fill=ClassroomDecor!10!ClassroomCard,draw=ClassroomDecor,line width=.6pt,rounded corners=.8mm]
+      (4.8,{#1-.6}) rectangle (7.4,{#2+.6});
+    \filldraw[fill=ClassroomDecor!10!ClassroomCard,draw=ClassroomDecor,line width=.6pt,rounded corners=.8mm]
+      (152.6,{#1-.6}) rectangle (155.2,{#2+.6});
+    \draw[ClassroomDecor,line width=1pt] (8,#2) -- (42,#2);
+    \draw[ClassroomDecor,line width=.6pt] (146,{#2-2.5}) circle (1.4mm);
+    \draw[ClassroomDecor,line width=.6pt] (146,{#2-2.5}) -- (150,{#2-2.5}) -- (148,{#2-.6});
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{ultraman}{%
+    \draw[ClassroomLine!45!ClassroomCard,line width=.25pt] (6,{#1+1}) rectangle (154,{#2-1});
+    \draw[ClassroomRed,line width=1.6pt] (139,#2) -- (145,{#2-2.3}) -- (151,#2);
+    \filldraw[fill=ClassroomSky,draw=ClassroomCard,line width=.5pt] (145,{#2-2.3}) ellipse (.8mm and 1.1mm);
+    \draw[\ClassroomAccent,line width=1.3pt] (6,#2) -- (47,#2);
+    \foreach \y in {15,18,21} \draw[ClassroomSky,line width=.4pt] (152,\y) -- (153.5,\y);
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{balala}{%
+    \draw[ClassroomDecor,line width=1.2pt] (7,{#1+2}) -- (7,{#2-2});
+    \draw[ClassroomDecor,line width=.3pt] (8,{#1+2}) -- (8,{#2-2});
+    \foreach \x/\s in {142/2.5,149/1.6} {
+      \node[star,star points=5,star point ratio=2.2,draw=ClassroomDecor,fill=ClassroomDecor!20!ClassroomCard,
+        minimum size=\s mm,inner sep=0,rotate=15] at (\x,{#2-2.3}) {};
+    }
+    \draw[ClassroomDecor,line width=.4pt] (138,{#2-1}) to[bend right=12] (152,{#2-1});
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{doubao}{%
+    \filldraw[fill=ClassroomCard,draw=ClassroomLine,line width=.4pt]
+      (144,#1) -- (146,{#1-2}) -- (149,#1);
+    \draw[ClassroomCard,line width=1pt] (144.2,#1) -- (148.8,#1);
+    \foreach \x in {140,144,148} \fill[ClassroomSky!65!ClassroomCard] (\x,{#2-2}) circle (.65mm);
+  }{}%
+  \ifdefstring{\ClassroomThemeID}{ggbond}{%
+    \draw[ClassroomRed,line width=1.2pt] (8,#2) -- (40,#2);
+    \draw[ClassroomDecor,line width=.7pt] (8,{#2-1.2}) -- (29,{#2-1.2});
+    \node[star,star points=5,star point ratio=2.1,draw=ClassroomDecor,
+      fill=ClassroomDecor!18!ClassroomCard,minimum size=3mm,inner sep=0] at (147,{#2-2.2}) {};
+    \draw[ClassroomRed,line width=.8pt] (150,#1) -- (154,#1) -- (154,{#1+4});
+  }{}%
+}
+
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[ClassroomPaper] (0,0) rectangle (160,90);
+      \node[anchor=south west,inner sep=0,opacity=.2] at (0,0)
+        {\ClassroomFigure[width=160mm,height=90mm]{wallpaper}};
+      \ifdefstring{\ClassroomMode}{cover}{%
+        \ClassroomBorder{8}{84}
+      }{%
+        \ClassroomBorder{9}{73}
+        \node[anchor=west,fill=ClassroomPale,draw=\ClassroomAccent!65!ClassroomCard,rounded corners=1.3mm,
+          inner xsep=2.1mm,inner ysep=1.0mm,text=\ClassroomAccent,font=\fontsize{8}{9}\selectfont\bfseries] at (9,81.5) {\ClassroomKind};
+        \node[anchor=west,text=ClassroomInk,font=\fontsize{17}{20}\selectfont\bfseries,inner sep=0] at (28,81.5) {\ClassroomTitle};
+        \draw[ClassroomLine,line width=.4pt] (9,76.7) -- (151,76.7);
+        \ifdefempty{\ClassroomRole}{}{%
+          \node[anchor=south,inner sep=0] at (143.7,12)
+            {\ClassroomFigure[width=17mm,height=22mm,keepaspectratio]{\ClassroomRole}};
+        }
+      }
+      \draw[ClassroomLine!75!ClassroomPaper,line width=.3pt] (9,5.9) -- (151,5.9);
+      \node[anchor=west,text=ClassroomMuted,font=\fontsize{6}{7}\selectfont,inner sep=0] at (10,3.5) {\ClassroomCourse};
+      \node[anchor=east,text=ClassroomMuted,font=\fontsize{6}{7}\selectfont,inner sep=0] at (150,3.5) {\insertframenumber\ /\ \inserttotalframenumber};
+      \node[anchor=center,inner sep=0] at (80,3.4) {\ClassroomFigure[height=3.5mm]{mascot}};
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% #1 页型，#2 标题，#3 教学角色，#4 原生 LaTeX 正文。
+\newcommand{\ClassroomSlide}[4]{%
+  \begingroup
+  \renewcommand{\ClassroomMode}{content}%
+  \renewcommand{\ClassroomKind}{#1}\renewcommand{\ClassroomTitle}{#2}\renewcommand{\ClassroomRole}{#3}%
+  \renewcommand{\ClassroomAccent}{ClassroomBlue}%
+  \ifstrequal{#1}{例题}{\renewcommand{\ClassroomAccent}{ClassroomRed}}{}%
+  \ifstrequal{#1}{辨析}{\renewcommand{\ClassroomAccent}{ClassroomRed}}{}%
+  \ifstrequal{#1}{练习}{\renewcommand{\ClassroomAccent}{ClassroomGreen}}{}%
+  \begin{frame}[plain,t]
+    \vspace*{17mm}%
+    \usebeamerfont{normal text}#4
+  \end{frame}
+  \endgroup
+}
+
+\newcommand{\ClassroomCover}[3]{%
+  \begingroup\renewcommand{\ClassroomMode}{cover}%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+      \begin{scope}[shift={(current page.south west)}]
+        \node[text=ClassroomRed,font=\fontsize{9}{12}\selectfont\bfseries] at (80,70) {\ClassroomThemeName\ · 数学课堂};
+        \node[text=ClassroomInk,font=\fontsize{25}{30}\selectfont\bfseries] at (80,57) {#1};
+        \node[text=ClassroomMuted,font=\fontsize{11}{14}\selectfont] at (80,45) {#2};
+        \node[anchor=center,inner sep=0] at (80,26) {\ClassroomFigure[width=60mm,height=28mm,keepaspectratio]{banner}};
+        \node[text=ClassroomBlue,font=\fontsize{8}{11}\selectfont] at (80,11.5) {#3};
+      \end{scope}
+    \end{tikzpicture}
+  \end{frame}\endgroup
+}
+
+\newcommand{\ClassroomTag}[1]{\tikz[baseline=(text.base)]\node[fill=ClassroomPale,draw=ClassroomSky!60!ClassroomCard,rounded corners=.8mm,inner xsep=2mm,inner ysep=.7mm,text=ClassroomBlue,font=\fontsize{9}{11}\selectfont\bfseries](text){#1};}
+\newcommand{\ClassroomFormula}[1]{%
+  \par\smallskip\begingroup\setlength{\fboxsep}{3mm}%
+  \colorbox{ClassroomPale}{\parbox{\dimexpr\linewidth-6mm\relax}{\centering\color{ClassroomInk}\fontsize{17}{22}\selectfont$\displaystyle #1$}}%
+  \endgroup\par\smallskip
+}
+\newcommand{\ClassroomNote}[1]{\par\smallskip{\color{ClassroomBlue}\fontsize{9}{13}\selectfont #1}\par}
+% 板书区只保留留白，不印网格、框线或提示语。
+\newcommand{\ClassroomWritingSpace}[1][25mm]{\par\vspace{#1}}
+\newcommand{\ClassroomStep}[2]{\par\noindent\ClassroomTag{#1}\quad #2\par\vspace{1mm}}
+\newcommand{\ClassroomOptions}[4]{%
+  \par\smallskip\noindent
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+    \textbf{A.}\ #1 & \textbf{B.}\ #2 & \textbf{C.}\ #3 & \textbf{D.}\ #4
+  \end{tabular*}\par
+}
+\endinput

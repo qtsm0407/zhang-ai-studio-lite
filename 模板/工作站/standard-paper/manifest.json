@@ -1,0 +1,8 @@
+{
+  "slug": "standard-paper",
+  "name": "标准试卷",
+  "version": "1.0.0",
+  "entry": "template.tex",
+  "description": "正式考试排版，带密封线与得分栏",
+  "defaults": {"accent": "111827"}
+}

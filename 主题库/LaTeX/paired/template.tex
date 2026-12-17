@@ -1,0 +1,49 @@
+% LaTeX 主题「原题＋变式」。
+% 标准 qb bank tex 会把平面题目作为连续题卡排版；分组导出器可额外使用
+% \originalbox{...} 与 \similarbox{...} 包住原题和变式。
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\xeCJKsetup{CJKmath=true}
+\usepackage[left=1.8cm,right=1.8cm,top=1.8cm,bottom=1.9cm,headheight=15pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,needspace,textcomp,hyperref}
+\graphicspath{__GRAPHICS_PATH__}
+
+\def\qmode{__MODE__}\def\qstudentmode{student}
+\newif\ifqstudent \ifx\qmode\qstudentmode\qstudenttrue\fi
+\def\qedition{__EDITION__}\def\qsubtitle{__SUBTITLE__}
+\definecolor{pairedink}{RGB}{25,63,91}
+\definecolor{pairedline}{RGB}{199,107,42}
+
+\definecolor{pairedtext}{RGB}{35,35,35}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.2em}\linespread{1.18}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small __TITLE__\ifx\qedition\empty\else（\qedition）\fi}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small 第 \thepage 页}
+\renewcommand{\headrulewidth}{0.35pt}
+\hypersetup{unicode=true,hidelinks,pdftitle={__TITLE__}}
+
+\newcommand{\qsection}[2]{\par\addvspace{0.8em}\needspace{4\baselineskip}{\bfseries\color{pairedink}#1}\quad{\songti #2}\par\nopagebreak}
+\newcommand{\sectionbar}[1]{\par\addvspace{0.7em}\noindent\colorbox{pairedink}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{white}\bfseries #1}}\par\addvspace{0.35em}}
+\newenvironment{question}[1]{\par\addvspace{0.45em}\needspace{4\baselineskip}\noindent\textcolor{pairedink}{\bfseries #1.}\ }{\par}
+\newcommand{\qsource}[1]{\par\hfill{\footnotesize\color{gray}（#1）}}
+\newcommand{\qspace}[1]{\par\vspace{#1}}
+\newcommand{\qanswer}[1]{\par\noindent{\color{pairedline}\textbf{【答案】}#1}}
+\newcommand{\qsolution}[1]{\par\noindent{\color{pairedline}\textbf{【解析】}#1}}
+
+% These two wrappers are intentionally small so a custom grouped exporter can reuse this theme.
+\newcommand{\originalbox}[1]{\sectionbar{原题}\begingroup\color{pairedtext}#1\endgroup\par}
+% 不把整道题装进不可分页的 minipage；长题可自然跨页。
+\newenvironment{simquestion}[1]{\par\addvspace{0.35em}\needspace{4\baselineskip}\noindent\textcolor{pairedline}{\bfseries 练习 #1}\quad\ignorespaces}{\par}
+\newcommand{\similarbox}[2]{\begin{simquestion}{#1}#2\end{simquestion}}
+\newif\ifpairedstarted
+\newcommand{\pairgroup}[2]{%
+  \ifpairedstarted\clearpage\else\pairedstartedtrue\fi
+  \markboth{第 #1 题}{}\pdfbookmark[0]{第 #1 题}{pair-#1}%
+  \sectionbar{第 #1 题\hfill\normalsize #2}%
+  {\bfseries\color{pairedink}原题}\par\nopagebreak}
+
+
+\begin{document}
+\ifx\qsubtitle\empty\else{\small\color{gray}__SUBTITLE__\par}\fi
+__BODY__
+\end{document}

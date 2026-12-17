@@ -1,0 +1,23 @@
+name: Linux
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install -q -r requirements.txt
+          python -m unittest discover -s tests
+          python qb --help >/dev/null
+          python workspace.py index
+          bash server/test.sh
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra > /tmp/tex-install.log
+          source .venv/bin/activate
+          python qb doctor

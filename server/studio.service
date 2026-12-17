@@ -1,0 +1,16 @@
+[Unit]
+Description=Math teaching workspace
+After=network.target
+
+[Service]
+User=studio
+WorkingDirectory=/opt/studio
+EnvironmentFile=/etc/studio.env
+ExecStart=/opt/studio/.venv/bin/python -u workspace.py serve
+Restart=on-failure
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

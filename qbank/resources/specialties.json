@@ -1,0 +1,572 @@
+[
+  {
+    "name": "与集合有关的新定义问题",
+    "difficulty": 3,
+    "module": "集合与逻辑用语"
+  },
+  {
+    "name": "利用多思少算策略解题",
+    "difficulty": 3,
+    "module": "集合与逻辑用语"
+  },
+  {
+    "name": "集合关系与参数范围",
+    "difficulty": 3,
+    "module": "集合与逻辑用语"
+  },
+  {
+    "name": "充分必要条件与量词命题求参",
+    "difficulty": 3,
+    "module": "集合与逻辑用语"
+  },
+  {
+    "name": "集合、逻辑与函数不等式综合",
+    "difficulty": 4,
+    "module": "集合与逻辑用语"
+  },
+  {
+    "name": "幂、指、对之比较大小问题",
+    "difficulty": 2,
+    "module": "函数"
+  },
+  {
+    "name": "抽象函数问题之函数性质的综合应用",
+    "difficulty": 4,
+    "module": "函数"
+  },
+  {
+    "name": "抽象函数问题之赋值法的应用",
+    "difficulty": 4,
+    "module": "函数"
+  },
+  {
+    "name": "与函数有关的新定义问题",
+    "difficulty": 4,
+    "module": "函数"
+  },
+  {
+    "name": "利用导数运算法则构造函数",
+    "difficulty": 2,
+    "module": "导数"
+  },
+  {
+    "name": "构造函数比较大小",
+    "difficulty": 3,
+    "module": "函数"
+  },
+  {
+    "name": "函数奇偶性、周期性与对称性综合",
+    "difficulty": 4,
+    "module": "函数"
+  },
+  {
+    "name": "复合函数性质与嵌套函数零点",
+    "difficulty": 4,
+    "module": "函数"
+  },
+  {
+    "name": "分段函数与含参函数",
+    "difficulty": 3,
+    "module": "函数"
+  },
+  {
+    "name": "函数零点个数与交点问题",
+    "difficulty": 4,
+    "module": "函数"
+  },
+  {
+    "name": "函数值域与最值综合",
+    "difficulty": 4,
+    "module": "函数"
+  },
+  {
+    "name": "作差构造函数证明不等式",
+    "difficulty": 4,
+    "module": "不等式"
+  },
+  {
+    "name": "利用主元法证明不等式",
+    "difficulty": 4,
+    "module": "不等式"
+  },
+  {
+    "name": "利用放缩法证明不等式",
+    "difficulty": 4,
+    "module": "不等式"
+  },
+  {
+    "name": "含有双变量的不等式证明问题",
+    "difficulty": 4,
+    "module": "不等式"
+  },
+  {
+    "name": "基本不等式的多元最值",
+    "difficulty": 4,
+    "module": "不等式"
+  },
+  {
+    "name": "基本不等式中的恒成立与能成立",
+    "difficulty": 4,
+    "module": "不等式"
+  },
+  {
+    "name": "一元二次不等式根的分布与参数",
+    "difficulty": 4,
+    "module": "不等式"
+  },
+  {
+    "name": "不等式中的最优参数与最佳常数",
+    "difficulty": 5,
+    "module": "不等式"
+  },
+  {
+    "name": "隐零点及其应用",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "必要性探路",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "端点效应",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "同构函数与同构变形",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "切线放缩",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "二次求导",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "极值点偏移问题",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "导数类新定义题",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "导数中的凹凸性转换与拐点偏移",
+    "difficulty": 5,
+    "module": "导数"
+  },
+  {
+    "name": "导数中的不等式恒成立与能成立",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "导数中的双变量不等式",
+    "difficulty": 5,
+    "module": "导数"
+  },
+  {
+    "name": "导数中的零点个数与分布",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "导数中的极值个数与唯一极值点",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "导数中的分离参数与最优参数",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "导数中的公切线与切线条数",
+    "difficulty": 4,
+    "module": "导数"
+  },
+  {
+    "name": "求参数 \\omega 的取值范围或最值",
+    "difficulty": 4,
+    "module": "三角函数"
+  },
+  {
+    "name": "三角函数与其他知识交汇",
+    "difficulty": 4,
+    "module": "三角函数"
+  },
+  {
+    "name": "解三角形中的最值或范围问题",
+    "difficulty": 4,
+    "module": "三角函数"
+  },
+  {
+    "name": "向量中的最值或范围问题",
+    "difficulty": 4,
+    "module": "平面向量"
+  },
+  {
+    "name": "三角形的“四心”问题",
+    "difficulty": 4,
+    "module": "三角函数"
+  },
+  {
+    "name": "三角函数中相位 φ 的范围与图象变换",
+    "difficulty": 4,
+    "module": "三角函数"
+  },
+  {
+    "name": "三角函数的周期、对称与零点综合",
+    "difficulty": 4,
+    "module": "三角函数"
+  },
+  {
+    "name": "含三角函数的复合函数与最值",
+    "difficulty": 4,
+    "module": "三角函数"
+  },
+  {
+    "name": "解三角形中的边角互化与形状判定",
+    "difficulty": 3,
+    "module": "三角函数"
+  },
+  {
+    "name": "解三角形中的多三角形与四边形模型",
+    "difficulty": 4,
+    "module": "三角函数"
+  },
+  {
+    "name": "平面向量与其他知识交汇",
+    "difficulty": 4,
+    "module": "平面向量"
+  },
+  {
+    "name": "与向量有关的新定义问题",
+    "difficulty": 4,
+    "module": "平面向量"
+  },
+  {
+    "name": "极化恒等式与等和、等差、等商线",
+    "difficulty": 4,
+    "module": "平面向量"
+  },
+  {
+    "name": "奔驰定理与三角形四心",
+    "difficulty": 4,
+    "module": "平面向量"
+  },
+  {
+    "name": "平面向量的系数和与共线定点",
+    "difficulty": 4,
+    "module": "平面向量"
+  },
+  {
+    "name": "平面向量的数量积与几何最值",
+    "difficulty": 4,
+    "module": "平面向量"
+  },
+  {
+    "name": "平面向量中的动点与轨迹",
+    "difficulty": 4,
+    "module": "平面向量"
+  },
+  {
+    "name": "复数的概念、运算与共轭复数",
+    "difficulty": 2,
+    "module": "复数"
+  },
+  {
+    "name": "复数的模与最值问题",
+    "difficulty": 3,
+    "module": "复数"
+  },
+  {
+    "name": "复数的几何意义与轨迹问题",
+    "difficulty": 3,
+    "module": "复数"
+  },
+  {
+    "name": "复数与平面向量、解析几何交汇",
+    "difficulty": 4,
+    "module": "复数"
+  },
+  {
+    "name": "与数列相关的数学文化与数学应用",
+    "difficulty": 3,
+    "module": "数列"
+  },
+  {
+    "name": "数列中的奇偶项问题",
+    "difficulty": 3,
+    "module": "数列"
+  },
+  {
+    "name": "数列不等式放缩模型",
+    "difficulty": 4,
+    "module": "数列"
+  },
+  {
+    "name": "数列类新定义题",
+    "difficulty": 4,
+    "module": "数列"
+  },
+  {
+    "name": "由递推关系构造数列求通项",
+    "difficulty": 4,
+    "module": "数列"
+  },
+  {
+    "name": "累加法、累乘法求数列通项",
+    "difficulty": 3,
+    "module": "数列"
+  },
+  {
+    "name": "数列中的分组、并项与错位相减求和",
+    "difficulty": 4,
+    "module": "数列"
+  },
+  {
+    "name": "数列中的周期、公共项与子数列",
+    "difficulty": 4,
+    "module": "数列"
+  },
+  {
+    "name": "数列最值、范围及与函数导数交汇",
+    "difficulty": 5,
+    "module": "数列"
+  },
+  {
+    "name": "与球有关的切、接、含问题",
+    "difficulty": 4,
+    "module": "立体几何"
+  },
+  {
+    "name": "立体几何中的截面与动点轨迹问题",
+    "difficulty": 4,
+    "module": "立体几何"
+  },
+  {
+    "name": "立体几何中的翻折与存在性探索问题",
+    "difficulty": 4,
+    "module": "立体几何"
+  },
+  {
+    "name": "立体几何类新定义题",
+    "difficulty": 4,
+    "module": "立体几何"
+  },
+  {
+    "name": "空间几何体展开与最短路径",
+    "difficulty": 4,
+    "module": "立体几何"
+  },
+  {
+    "name": "组合体、截切体的表面积与体积",
+    "difficulty": 4,
+    "module": "立体几何"
+  },
+  {
+    "name": "空间向量建系与坐标计算",
+    "difficulty": 3,
+    "module": "立体几何"
+  },
+  {
+    "name": "空间角、距离的最值与参数",
+    "difficulty": 4,
+    "module": "立体几何"
+  },
+  {
+    "name": "体积比与等体积转化",
+    "difficulty": 4,
+    "module": "立体几何"
+  },
+  {
+    "name": "椭圆、双曲线中常用的二级结论",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "代数法求解圆锥曲线中的最值或范围问题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "几何法求解圆锥曲线中的最值或范围问题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "定点问题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "定值问题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "定线问题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "圆锥曲线中的存在性探索问题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "探求圆锥曲线中的位置(数量)关系",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "圆锥曲线中的“非对称”根与系数关系的应用",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "圆锥曲线类新定义题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "直线与圆中的弦长、公切线与多圆问题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "直线与圆中的动点轨迹及最值范围",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "圆锥曲线中的弦长、面积与范围问题",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "圆锥曲线中的中点弦与点差法",
+    "difficulty": 4,
+    "module": "解析几何"
+  },
+  {
+    "name": "圆锥曲线中的斜率关系与齐次化",
+    "difficulty": 5,
+    "module": "解析几何"
+  },
+  {
+    "name": "圆锥曲线中的切线、极点极线与蒙日圆",
+    "difficulty": 5,
+    "module": "解析几何"
+  },
+  {
+    "name": "计数原理与古典概型的压轴小题",
+    "difficulty": 5,
+    "module": "计数原理"
+  },
+  {
+    "name": "排列组合中的特殊元素与特殊位置",
+    "difficulty": 3,
+    "module": "计数原理"
+  },
+  {
+    "name": "相邻与不相邻问题的捆绑、插空",
+    "difficulty": 3,
+    "module": "计数原理"
+  },
+  {
+    "name": "分组分配与隔板法",
+    "difficulty": 4,
+    "module": "计数原理"
+  },
+  {
+    "name": "定序、涂色与几何计数",
+    "difficulty": 4,
+    "module": "计数原理"
+  },
+  {
+    "name": "排列组合中的分类分步与间接计数",
+    "difficulty": 3,
+    "module": "计数原理"
+  },
+  {
+    "name": "排列组合与古典概型综合",
+    "difficulty": 4,
+    "module": "计数原理"
+  },
+  {
+    "name": "二项式中的特定项与系数",
+    "difficulty": 3,
+    "module": "计数原理"
+  },
+  {
+    "name": "二项式系数和、最值与杨辉三角",
+    "difficulty": 4,
+    "module": "计数原理"
+  },
+  {
+    "name": "概率与统计与其他知识综合考查",
+    "difficulty": 4,
+    "module": "概率与统计"
+  },
+  {
+    "name": "概率与统计类新定义解答题",
+    "difficulty": 5,
+    "module": "概率与统计"
+  },
+  {
+    "name": "条件概率、全概率公式与贝叶斯反推",
+    "difficulty": 4,
+    "module": "概率与统计"
+  },
+  {
+    "name": "古典概型与排列组合综合",
+    "difficulty": 4,
+    "module": "概率与统计"
+  },
+  {
+    "name": "独立重复试验与概率递推",
+    "difficulty": 4,
+    "module": "概率与统计"
+  },
+  {
+    "name": "二项分布与超几何分布的辨识及最值",
+    "difficulty": 4,
+    "module": "概率与统计"
+  },
+  {
+    "name": "离散型随机变量分布列、期望与方差",
+    "difficulty": 4,
+    "module": "概率与统计"
+  },
+  {
+    "name": "概率模型中的方案比较与期望决策",
+    "difficulty": 5,
+    "module": "概率与统计"
+  },
+  {
+    "name": "正态分布与标准化应用",
+    "difficulty": 3,
+    "module": "概率与统计"
+  },
+  {
+    "name": "频率分布直方图、百分位数与样本估计",
+    "difficulty": 3,
+    "module": "概率与统计"
+  },
+  {
+    "name": "回归分析、残差与独立性检验",
+    "difficulty": 4,
+    "module": "概率与统计"
+  }
+]

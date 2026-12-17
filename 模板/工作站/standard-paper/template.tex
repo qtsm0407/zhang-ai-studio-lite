@@ -1,0 +1,20 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,array,fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\VAR{ kind }}\rhead{\VAR{ generated_at }}\cfoot{第 \thepage 页}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
+\begin{document}
+{\centering\LARGE\bfseries \VAR{ title }\par}\vspace{0.5em}
+\begin{center}姓名：\rule{2.8cm}{0.4pt}\quad 班级：\rule{2cm}{0.4pt}\quad 得分：\rule{1.8cm}{0.4pt}\end{center}
+\hrule\vspace{0.8em}
+\begin{enumerate}[leftmargin=2.3em,label=\bfseries\arabic*.]
+\BLOCK{ for question in questions }
+\item \VAR{ question.stem }\hfill\BLOCK{ if question.score }（\VAR{ question.score } 分）\BLOCK{ endif }
+\BLOCK{ if show_answers }
+\par\smallskip\textbf{【答案】}\VAR{ question.answer }\par\textbf{【解析】}\VAR{ question.solution }
+\BLOCK{ else }
+\vspace{\VAR{ question.answer_space }\baselineskip}
+\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{enumerate}
+\end{document}

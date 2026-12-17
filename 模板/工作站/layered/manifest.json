@@ -1,0 +1,8 @@
+{
+  "slug": "layered",
+  "name": "分层练习",
+  "version": "1.0.0",
+  "entry": "template.tex",
+  "description": "按难度标识基础、进阶与挑战题",
+  "defaults": {"accent": "7C5CFC"}
+}
