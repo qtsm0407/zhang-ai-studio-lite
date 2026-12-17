@@ -2679,7 +2679,7 @@ READ_ONLY_TOOLS = (
 
 # 保留旧 HTML 能力；默认 PPTX 与 LaTeX/PDF 双格式在本机构建后按授权上传。
 COURSEWARE_TOOLS = ((theme_build, '构建 HTML 课件（显式选择）', COURSEWARE),)
-CONTENT_TOOLS = ((material_upload, '上传资料', COURSEWARE),)   # 只新增或替换 上传/ 里的一份资料，默认注册
+CONTENT_TOOLS = ((material_upload, '上传资料', COURSEWARE),)   # 由 QB_MCP_ENABLE_UPLOAD 独立开启
 
 WRITE_TOOLS = (
     (ingest_tex, 'LaTeX 入库', WRITE), (ingest_zip, 'ZIP 入库', WRITE),
@@ -2711,10 +2711,8 @@ CORE_READ_INSTRUCTIONS = """qb 题库与教学资料（默认最多 10 个工具
 - 资料、题组、考次先 find；单题用 bank_search；bank_show 含完整 question_latex、答案与 provenance 来源证据。
 - 只引用真实 ID，选题仅 usable=true，交付前 bank_validate。探究点以 (lesson_id, topic) 定位，取值见 topics。
   机器标签注明来源，不能覆盖教师、原书或金标；答案解析只用已有内容，缺失写“原书未给出”。
-- 课件与主题走 courseware-html / beamer-slides，本机 CLI 构建；纸面导出走 bank-tex。
-- 入库、分类、统计、试卷分析和反馈处理走 qb-cli / exam-analysis 技能，按需使用本机 CLI 或工具/qb-mcp-call.py，
-  该脚本只临时连接完整接口，不把全部工具定义加载进对话；沿用服务器预演、确认码和学生资料开关，不以 SSH 绕过门控。
-- material_upload 上传已验收成品，须有上传授权；同名替换须明确授权。服务器不编译任意用户 TeX。
+- 以本次 tools/list 返回的工具为准。排版与导出可用本机 qb 命令行。
+- 仅启用 QB_MCP_ENABLE_UPLOAD 后可用 material_upload 上传已验收成品，须有上传授权；同名替换须明确授权。服务器不编译任意用户 TeX。
 - 返回 {ok,data,warnings,errors,log_id}，错误不得盲目重试写入。无 shell 客户端可用工作台，旧接口显式 QB_MCP_PROFILE=full。"""
 CORE_EXAM_INSTRUCTIONS = """
 - exam_show 同时提供评分卡、题池和审核证据，先 brief=true 再按 item 读取；候选截断时按 candidate_limit 调大（最多 1000）。
@@ -2753,13 +2751,15 @@ def exam_enabled():
 
 def enabled_tools(profile=None):
     profile = tool_profile() if profile is None else profile
+    upload = os.environ.get("QB_MCP_ENABLE_UPLOAD", "").strip().lower() in {"1", "true", "yes", "on"}
+    content = CONTENT_TOOLS if upload else ()
     if not write_enabled():
-        tools = READ_ONLY_TOOLS + COURSEWARE_TOOLS + CONTENT_TOOLS
+        tools = READ_ONLY_TOOLS + content
     else:
         from qbank.mcp_student import gated     # 两档共用学生资料开关
         exam = tuple((gated(fn) if fn.__name__ in EXAM_GATED else fn, title, annotations)
                      for fn, title, annotations in EXAM_TOOLS) if private_root_ready() else ()
-        tools = READ_ONLY_TOOLS + COURSEWARE_TOOLS + CONTENT_TOOLS + WRITE_TOOLS + exam
+        tools = READ_ONLY_TOOLS + COURSEWARE_TOOLS + content + WRITE_TOOLS + exam
     return tuple(t for t in tools if profile == 'full' or t[0].__name__ in CORE_TOOL_NAMES)
 
 

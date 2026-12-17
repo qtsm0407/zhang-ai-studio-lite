@@ -3299,6 +3299,8 @@ def make_handler(root=ROOT, *, credentials=None, allowed_hosts=(), base_path="/"
 def mcp_settings(environ=os.environ):
     """(本机 MCP 地址, 令牌) 或 None：WORKSPACE_MCP_UPSTREAM 与 WORKSPACE_MCP_TOKEN 都设了才开放 /api/mcp。"""
     url, token = environ.get(MCP_UPSTREAM_ENV, "").strip(), environ.get(MCP_TOKEN_ENV, "").strip()
+    if url and not token:
+        token = environ.get("QB_MCP_TOKEN", "").strip()
     if not url and not token:
         return None
     if not url or not token:

@@ -1,0 +1,43 @@
+name: MCP and Office
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the published services
+        run: |
+          sudo useradd --system --create-home --home-dir /opt/studio --shell /usr/sbin/nologin studio
+          git archive HEAD | sudo -u studio tar -x -C /opt/studio
+          sudo chmod 755 /opt/studio
+          cd /opt/studio
+          sudo -u studio python3 -m venv .venv
+          sudo -u studio .venv/bin/pip install -q -r requirements.txt -r requirements-mcp.txt
+          sudo install -m 600 /dev/null /etc/studio.env
+          printf 'WORKSPACE_USER=teacher\nWORKSPACE_PASSWORD=%s\nWORKSPACE_ALLOWED_HOSTS=localhost:8443\n' "$(openssl rand -hex 24)" | sudo tee /etc/studio.env >/dev/null
+          sudo bash server/configure-mcp.sh
+          echo WORKSPACE_CONVERTER_URL=http://127.0.0.1:3001 | sudo tee /etc/studio-office.env
+          sudo install -m 644 server/studio*.service /etc/systemd/system/
+          sudo systemctl daemon-reload
+          sudo systemctl start studio-mcp studio
+          sudo apt-get update -qq
+          sudo apt-get install -y caddy >/dev/null
+          printf 'localhost:8443 {\n tls internal\n reverse_proxy 127.0.0.1:8080\n}\n' | sudo tee /etc/caddy/Caddyfile
+          sudo systemctl restart caddy
+          python3 -m venv .test
+          .test/bin/pip install -q requests python-docx python-pptx pymupdf playwright
+      - name: Authenticate and call MCP through TLS
+        run: .test/bin/python server/integration.py read
+      - name: Run real Office conversion and browser previews
+        run: |
+          sudo bash server/office.sh
+          sudo sed -i 's/QB_MCP_ENABLE_UPLOAD=0/QB_MCP_ENABLE_UPLOAD=1/' /etc/studio-mcp.env
+          sudo systemctl restart studio-mcp
+          .test/bin/python server/integration.py office
+      - if: failure()
+        run: |
+          sudo journalctl -u studio -u studio-mcp -n 40 --no-pager
+          sudo docker logs studio-office --tail 12 || true

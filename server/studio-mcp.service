@@ -1,0 +1,18 @@
+[Unit]
+Description=Studio MCP (Streamable HTTP)
+After=network.target
+
+[Service]
+User=studio
+WorkingDirectory=/opt/studio
+EnvironmentFile=/etc/studio-mcp.env
+EnvironmentFile=-/etc/studio-office.env
+ExecStart=/opt/studio/.venv/bin/python -m qbank.mcp_server --transport http --host 127.0.0.1 --port 8081
+Restart=on-failure
+RestartSec=3
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
